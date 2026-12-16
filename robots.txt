@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Disallow: /share.html
+
+Sitemap: https://ktown999.github.io/closeproof/sitemap.xml

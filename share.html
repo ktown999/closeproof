@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close-out certificate</title>
+<meta name="description" content="A dated record of how a project was closed: access revoked, files handed over, licences moved, client data returned or deleted, support end date and confidentiality re-confirmed. Opens without an account and prints as one A4 page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12161F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161F'/%3E%3Cpath d='M10 10h12v12H10z' fill='none' stroke='%238FB3E8' stroke-width='2'/%3E%3Cpath d='M13 16l2.5 2.5L20 14' fill='none' stroke='%238FB3E8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url("assets/inter-400.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url("assets/inter-600.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url("assets/inter-700.woff2") format("woff2")}
+:root{
+  --ink:#12161F;--ink-2:#2B3140;--muted:#5A6375;--muted-2:#6F798B;
+  --bg:#F3F5F8;--card:#fff;--line:#DDE2EA;--line-2:#EBEEF4;
+  --accent:#2A4E8C;--accent-soft:#E6ECF7;
+  --ok:#1B5E43;--ok-soft:#E4F0E9;--warn:#8A5510;--warn-soft:#FBF2DA;--bad:#9C3A22;--bad-soft:#FBEBE4;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(18,22,31,.2)}
+a:hover{border-color:var(--accent);color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+.bar{border-bottom:1px solid var(--line);background:rgba(243,245,248,.94);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:46px;font-size:12px;color:var(--muted)}
+.bar .nm{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.bar .sp{display:inline-flex;gap:7px;align-items:center}
+.bar .sq{width:9px;height:9px;border-radius:2px;background:var(--accent);display:inline-block}
+
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:24px 0 34px;padding:34px 40px 26px;box-shadow:0 1px 2px rgba(18,22,31,.04),0 16px 40px rgba(18,22,31,.06);position:relative;overflow:hidden}
+
+/* head */
+.r-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.r-eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.r-title{font-size:clamp(24px,4vw,34px);line-height:1.08;letter-spacing:-.03em;margin:7px 0 5px;font-weight:700}
+.r-meta{font-size:12.5px;color:var(--muted)}
+.r-meta .dot{margin:0 7px;color:var(--muted-2)}
+.r-snap{font-size:11px;color:var(--muted-2);margin-top:5px;font-family:var(--mono)}
+
+/* hero */
+.r-hero{margin-top:16px;background:#F7F9FC;border:1px solid var(--line);border-radius:11px;padding:12px 14px 11px}
+.r-herotop{display:grid;grid-template-columns:auto auto 1fr;gap:4px 22px;align-items:baseline}
+.r-what{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+.r-stat{display:flex;align-items:baseline;gap:6px}
+.r-stat b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.r-stat span{font-size:10px;color:var(--muted-2);max-width:96px;line-height:1.2}
+.r-stat.wide b{font-size:13px;letter-spacing:-.01em}
+@media (max-width:620px){.r-herotop{grid-template-columns:auto auto;gap:4px 16px}}
+.r-scope{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;line-height:1.45}
+.r-fine{font-size:10.5px;color:var(--muted-2);margin:4px 0 0;line-height:1.45}
+
+/* sections */
+.r-sec{margin-top:16px;break-inside:avoid}
+.r-sec h2{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:800;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+.r-n{font-size:9px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 6px;letter-spacing:.02em}
+
+/* the six */
+.r-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 14px}
+.r-rail li{display:flex;gap:6px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--ink-2)}
+.r-rail li b{display:block;font-weight:650;font-size:11.2px}
+.r-rail li span span{display:block;font-size:9.8px;color:var(--muted-2);margin-top:1px}
+.r-rail li.off b{color:var(--muted)}
+.r-tick{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);flex:0 0 13px;display:flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;margin-top:1px;background:#fff}
+li.on .r-tick{background:var(--accent);border-color:var(--accent);color:#fff}
+li.off .r-tick{border-style:dashed;border-color:#CBD2DD}
+
+.r-table{width:100%;border-collapse:collapse;font-size:11px}
+.r-table th{text-align:left;font-size:8.6px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);font-weight:800;padding:3px 8px 3px 0;border-bottom:1px solid var(--line)}
+.r-table td{padding:3.5px 8px 3.5px 0;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);line-height:1.35}
+.r-table tr:last-child td{border-bottom:0}
+.r-table th.w,.r-table td.w{width:74px;white-space:nowrap}
+.r-table td.nw{font-family:var(--mono);font-size:9.6px;color:var(--muted)}
+.r-word{font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.r-word.on{color:var(--ok)}
+.r-word.off{color:var(--warn)}
+
+.r-time{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.r-time.four{grid-template-columns:repeat(4,1fr)}
+.r-cell{min-width:0}
+.r-lab{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+.r-val{font-size:11.2px;color:var(--ink-2);overflow-wrap:anywhere;margin-top:2px;line-height:1.35}
+
+.r-policy{font-size:11.5px;color:var(--ink-2);margin:0;line-height:1.45}
+
+.r-claims{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.r-claims li{display:flex;gap:8px;align-items:flex-start;font-size:11.2px;line-height:1.38}
+.r-claims b{font-weight:650;display:block;color:var(--ink)}
+.r-claims li.off b{color:var(--muted)}
+.r-adet{display:block;font-size:10.2px;color:var(--muted-2);margin-top:1px}
+.r-adet.blank{font-style:italic}
+.r-note p{font-size:11.5px;color:var(--ink-2);margin:0;line-height:1.45;border-left:2px solid var(--accent-soft);padding-left:10px}
+.r-notlist{margin:0;padding-left:15px;font-size:10.2px;color:var(--muted);line-height:1.4}
+.r-notlist li{margin-bottom:1px}
+.r-log{list-style:none;margin:0;padding:0}
+.r-log li{display:flex;gap:10px;font-size:10.6px;line-height:1.4;padding:3px 0;border-bottom:1px solid var(--line-2)}
+.r-log li:last-child{border-bottom:0}
+.r-log .d{width:84px;flex:0 0 84px;font-family:var(--mono);font-size:9.6px;color:var(--muted);padding-top:1px}
+.r-log .t{color:var(--ink-2)}
+.r-histnote{display:none}
+
+.r-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:9px;border-top:1px solid var(--line);font-size:10.2px;color:var(--muted-2)}
+.r-wm{display:none}
+
+/* acknowledgement */
+.ack{background:#F7F9FC;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-top:16px;break-inside:avoid}
+.ack h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:0 0 6px;font-weight:800}
+.ack p{font-size:11.5px;color:var(--muted);margin:0 0 9px;line-height:1.5}
+.ackform{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ackform input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;font-size:12.5px;background:#fff;outline:none}
+.ackform input:focus{border-color:#8FA8CC;box-shadow:0 0 0 3px rgba(42,78,140,.1)}
+.ackform button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:7px 12px;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.ackform button.ghost{background:#fff;color:var(--accent)}
+.ackcond{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.ackcond input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;font-size:12px;background:#fff;outline:none}
+.ackline{display:none;font-size:12.5px;color:var(--ink);background:#fff;border:1px dashed #B9C6DA;border-radius:7px;padding:9px 11px;margin-top:9px;line-height:1.5}
+.ackline.show{display:block}
+.ackline b{font-weight:700}
+.ackblank{display:none;font-size:11.5px;color:var(--muted-2);margin-top:8px}
+
+.pagefoot{max-width:900px;margin:0 auto 44px;padding:0 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted-2)}
+.pagefoot a{color:var(--muted)}
+
+.err{max-width:560px;margin:80px auto;padding:30px 32px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center}
+.err h1{font-size:21px;letter-spacing:-.02em;margin:0 0 10px}
+.err p{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 15px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.18s;z-index:40}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .wrap{padding:0 12px}
+  .sheet{padding:22px 17px 20px;margin:12px 0 22px}
+  .r-rail{grid-template-columns:1fr 1fr}
+  .r-time,.r-time.four{grid-template-columns:1fr 1fr}
+  .r-stat.wide{width:100%}
+  .r-table{font-size:10.5px}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:8mm 9mm}
+  html,body{background:#fff}
+  .bar,.pagefoot,#toast{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;box-shadow:none;margin:0;padding:0;border-radius:0;overflow:visible}
+  .r-head{padding-bottom:5px}
+  .r-eyebrow{font-size:7.8px;letter-spacing:.18em}
+  .r-title{font-size:21px;margin:3px 0 2px}
+  .r-meta{font-size:10.2px}
+  .r-snap{font-size:7.6px;margin-top:1px}
+  .r-hero{margin-top:5px;padding:6px 9px 5px}
+  .r-herotop{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 13px}
+  .r-what{grid-column:auto;margin:0 10px 0 0;font-size:7.2px}
+  .r-stat b{font-size:13px}
+  .r-stat span{font-size:7px;max-width:74px}
+  .r-stat.wide b{font-size:10px}
+  .r-scope{font-size:9.8px;margin-top:4px}
+  .r-fine{font-size:7.6px;margin-top:2px}
+  .r-sec{margin-top:4px}
+  .r-sec h2{font-size:8.4px;margin-bottom:4px;letter-spacing:.12em}
+  .r-n{font-size:6.2px;padding:1px 4px}
+  .r-rail{grid-template-columns:repeat(3,1fr);gap:2px 12px}
+  .r-rail li{font-size:8.5px;line-height:1.24;gap:5px}
+  .r-rail li b{font-size:8.5px}
+  .r-rail li span span{font-size:7.5px}
+  .r-tick{width:9px;height:9px;flex-basis:9px;font-size:6px;border-radius:2px}
+  .r-table{font-size:8.7px}
+  .r-table th{font-size:6.6px;padding:1.5px 6px 1.5px 0}
+  .r-table td{padding:1.25px 6px 1.25px 0;line-height:1.26}
+  .r-table th.w,.r-table td.w{width:62px}
+  .r-table td.nw{font-size:8px}
+  .r-word{font-size:6.8px}
+  .r-lab{font-size:6.4px}
+  .r-val{font-size:8.8px;margin-top:1px}
+  .r-policy{font-size:8.8px;line-height:1.32}
+  .r-claims{gap:1.5px}
+  .r-claims li{font-size:8.5px;line-height:1.26;gap:5px}
+  .r-adet{font-size:8px}
+  .r-note p{font-size:8.6px;padding-left:8px;line-height:1.32}
+  .r-notlist{font-size:7.2px;line-height:1.26;padding-left:9px;columns:2;column-gap:14px}
+  .r-history{display:none}
+  .r-foot{font-size:7.6px;margin-top:6px;padding-top:3px}
+  .r-histnote{display:block;flex:1 0 100%;order:3;font-size:6.6px;color:#6F798B}
+  .ack{padding:3px 7px;margin-top:4px;background:#fff;border:1px solid #D8DEE8}
+  .ack h3{display:none}
+  .ack p{display:none}
+  .ackform,.ackcond{display:none!important}
+  .ackline{display:block!important;border:0;padding:0;margin:0;font-size:8.8px;background:transparent}
+  .ackline.show{border:0}
+  .ackblank{display:block;font-size:8.6px;margin-top:1px}
+  .r-wm{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-20deg);
+    font-size:16px;font-weight:800;letter-spacing:.05em;color:rgba(42,78,140,.09);white-space:nowrap;z-index:0;pointer-events:none}
+  .r-head,.r-hero,.r-sec,.r-foot,.ack{position:relative;z-index:1}
+  .r-sec{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="in wrap">
+    <span class="nm">Close-out certificate</span>
+    <span class="sp"><span class="sq"></span>Opens without an account · nothing tracked</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="host"><div class="sheet" style="color:#8A92A2;font-size:13px">Reading the certificate…</div></div>
+</div>
+
+<div class="pagefoot">
+  <span>Sent with <a href="index.html">CloseProof</a> · a COREBRIDGE tool</span>
+  <span>Not a public page: the link holds this certificate, and search engines are asked not to index it.</span>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="close.js"></script>
+<script>
+(function(){
+"use strict";
+var host=document.getElementById('host');
+function fail(msg){
+  document.title='Close-out certificate — link incomplete';
+  host.innerHTML='<div class="err"><h1>This certificate link is incomplete.</h1>'+
+    '<p>'+CP.esc(msg)+'</p><p>Ask the person who sent it to copy the whole link again — some chat apps cut long links in half. The PDF they printed is the same certificate.</p></div>';
+}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2200);}
+function copy(t,msg){
+  var ok=function(){toast(msg||'Copied');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){legacy();});}
+  else legacy();
+  function legacy(){
+    try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(msg||'Copied');}
+    catch(e){toast('Press and hold to copy');}
+  }
+}
+
+var ACKKEY='cp_ack';
+var record=null;
+
+function ackPanel(){
+  return '<section class="ack" id="ack">'+
+    '<h3>If this is right</h3>'+
+    '<p>Put your name and role, add anything that is wrong, then press the button. The line that appears is the confirmation: send it back in the email you already have open, or keep the printed copy. This page sends nothing anywhere — there is no server behind it.</p>'+
+    '<div class="ackform"><input id="ackName" type="text" maxlength="60" placeholder="Your name" autocomplete="off" aria-label="Your name">'+
+    '<input id="ackRole" type="text" maxlength="60" placeholder="Role, if you want it on the record" autocomplete="off" aria-label="Your role">'+
+    '<button id="ackBtn" type="button">Record that this is right</button></div>'+
+    '<div class="ackcond"><input id="ackCond" type="text" maxlength="160" placeholder="One thing to correct, if there is one — “the Figma file is in our drive, not yours”" autocomplete="off" aria-label="A correction to the close-out">'+
+    '<button class="ghost" id="ackCopy" type="button">Copy the line</button></div>'+
+    '<div class="ackline" id="ackLine"></div>'+
+    '<div class="ackblank" id="ackBlank">Close-out received and checked by ______________________  role ______________________  on ______________________</div>'+
+    '</section>';
+}
+function showAck(name,role,cond,when){
+  var line=document.getElementById('ackLine');
+  if(!line) return;
+  line.innerHTML='Close-out for “'+CP.esc(record||'this project')+'” confirmed by <b>'+CP.esc(name)+'</b>'+
+    (role?', '+CP.esc(role):'')+' on '+CP.esc(CP.fmtDateTime(when))+'. As shown on the certificate I was sent.'+
+    (cond?' One correction: '+CP.esc(cond)+'.':'');
+  line.classList.add('show');
+  var blank=document.getElementById('ackBlank');
+  if(blank) blank.style.display='none';
+}
+function wireAck(){
+  var btn=document.getElementById('ackBtn');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    var name=(document.getElementById('ackName').value||'').trim();
+    var role=(document.getElementById('ackRole').value||'').trim();
+    var cond=(document.getElementById('ackCond').value||'').trim();
+    if(!name){toast('Put your name first, or print the page and write it after.');document.getElementById('ackName').focus();return;}
+    var when=new Date().toISOString();
+    try{localStorage.setItem(ACKKEY,JSON.stringify({name:name,role:role,cond:cond,when:when,hash:location.hash.slice(0,40)}));}catch(e){}
+    showAck(name,role,cond,when);
+    toast('Recorded on this page');
+  });
+  document.getElementById('ackCopy').addEventListener('click',function(){
+    var line=document.getElementById('ackLine');
+    if(!line.classList.contains('show')){toast('Record your name first.');return;}
+    copy('Close-out for '+(record||'this project')+': '+line.textContent.trim(),'Line copied — paste it into your reply');
+  });
+}
+
+var raw=location.hash.replace(/^#/,'');
+if(!raw){
+  fail('The link has no certificate data in it.');
+}else{
+  CP.decode(raw).then(function(r){
+    if(!r||!r.project) throw new Error('missing project name');
+    record=r.project;
+    document.title=r.project+' — close-out certificate';
+    host.innerHTML='<article class="sheet">'+CP.renderCertificate(r)+ackPanel()+'</article>';
+    try{
+      var saved=JSON.parse(localStorage.getItem(ACKKEY)||'null');
+      if(saved&&saved.hash===location.hash.slice(0,40)&&saved.name) showAck(saved.name,saved.role,saved.cond,saved.when);
+    }catch(e){}
+    wireAck();
+    if(/[?&]print=1/.test(location.search)) setTimeout(function(){window.print();},350);
+  }).catch(function(err){
+    fail('The certificate data could not be read ('+(err&&err.message?err.message:'unknown error')+').');
+  });
+}
+})();
+</script>
+</body>
+</html>

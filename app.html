@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloseProof — workbench</title>
+<meta name="description" content="The CloseProof workbench: one close-out per project, six elements, a certificate the client opens with no account, an A4 sheet, and a register that counts the days left on their data and on your support.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12161F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161F'/%3E%3Cpath d='M10 10h12v12H10z' fill='none' stroke='%238FB3E8' stroke-width='2'/%3E%3Cpath d='M13 16l2.5 2.5L20 14' fill='none' stroke='%238FB3E8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url("assets/inter-400.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url("assets/inter-600.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url("assets/inter-700.woff2") format("woff2")}
+:root{
+  --ink:#12161F;--ink-2:#2B3140;--muted:#5A6375;--muted-2:#6F798B;
+  --bg:#F3F5F8;--card:#fff;--line:#DDE2EA;--line-2:#EBEEF4;
+  --accent:#2A4E8C;--accent-2:#1F3C6E;--accent-soft:#E6ECF7;
+  --ok:#1B5E43;--ok-soft:#E4F0E9;--warn:#8A5510;--warn-soft:#FBF2DA;--bad:#9C3A22;--bad-soft:#FBEBE4;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sh:0 1px 2px rgba(18,22,31,.04),0 8px 22px rgba(18,22,31,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.small{font-size:12.5px}
+.tiny{font-size:11px}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:650;cursor:pointer;transition:.12s;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#C4CCD9;background:#FCFDFF}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#232937}
+.btn.violet{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.violet:hover{background:var(--accent-2)}
+.btn.sm{padding:5px 9px;font-size:11.5px;border-radius:7px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{color:var(--bad);border-color:#EED9D1}
+
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header.top .bar{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.brand img{width:24px;height:auto;display:block;border-radius:4px}
+.brand .cb{font-size:10px;letter-spacing:.15em;color:var(--muted-2);font-weight:600}
+.brand .pn{font-size:15px;letter-spacing:-.02em}
+.topright{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.chip.plan{background:var(--accent-soft);border-color:#C6D3EA;color:var(--accent)}
+.chip.plan.free{background:#EEF1F5;border-color:var(--line);color:var(--muted)}
+.chip.count{font-weight:600;color:var(--muted)}
+nav.tabs{display:flex;gap:2px;border-top:1px solid var(--line-2);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:10px 13px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs .n{display:inline-block;margin-left:5px;font-size:10px;background:#EEF1F5;border-radius:999px;padding:1px 6px;color:var(--muted-2);font-weight:700}
+
+main{padding:24px 0 60px;min-height:60vh}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:26px}
+.ph .sub{font-size:13px;color:var(--muted);margin-top:5px;max-width:640px}
+.phr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:.12s;font:inherit}
+.stat:hover{border-color:#C4CCD9}
+.stat.on{border-color:var(--accent);background:var(--accent-soft)}
+.stat .k{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+.stat .v{display:block;font-size:23px;letter-spacing:-.03em;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat.warn .v{color:var(--warn)}
+.stat.bad .v{color:var(--bad)}
+
+.searchbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13.5px;background:#fff;outline:none}
+.searchbar input:focus{border-color:#8FA8CC;box-shadow:0 0 0 3px rgba(42,78,140,.1)}
+.searchbar select{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;background:#fff;outline:none}
+
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh);overflow:hidden}
+table.reg{width:100%;border-collapse:collapse}
+table.reg th{text-align:left;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);padding:9px 12px;border-bottom:1px solid var(--line);font-weight:800;background:#FAFBFD}
+table.reg td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:12.5px}
+table.reg tr:last-child td{border-bottom:0}
+table.reg tbody tr{cursor:pointer}
+table.reg tbody tr:hover{background:#FAFBFF}
+table.reg .who b{display:block;font-size:13.5px;letter-spacing:-.01em}
+table.reg .who span{color:var(--muted);font-size:11.5px}
+table.reg .end{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+table.reg .nx{font-size:11.5px;color:var(--ink-2);max-width:250px}
+table.reg .nx.warn{color:var(--warn)}
+table.reg .nx.bad{color:var(--bad)}
+.pips{display:inline-flex;gap:2px;vertical-align:-1px;margin-right:6px}
+.pip{width:7px;height:7px;border-radius:2px;background:#E3E8F0;display:inline-block}
+.pip.on{background:var(--accent)}
+.heldtag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 6px;background:#EEF1F5;color:var(--muted-2);border:1px dashed #CBD2DD;margin-left:6px;vertical-align:1px}
+
+.stag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 8px;border:1px solid transparent;white-space:nowrap}
+.stag.ok{background:var(--ok-soft);color:var(--ok);border-color:#CBE0D6}
+.stag.warn{background:var(--warn-soft);color:var(--warn);border-color:#EBDCAE}
+.stag.bad{background:var(--bad-soft);color:var(--bad);border-color:#F0CDBC}
+.stag.plain{background:#EEF3FA;color:var(--accent);border-color:#CFDAEA}
+.stag.off{background:#EEF1F5;color:var(--muted);border-color:var(--line)}
+.stag.draft{background:#fff;color:var(--muted-2);border-color:#CBD2DD;border-style:dashed}
+
+.empty{background:#fff;border:1px dashed var(--line);border-radius:13px;padding:34px 24px;text-align:center}
+.empty h3{font-size:16px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--muted);max-width:540px;margin:0 auto 14px}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:650;cursor:pointer;padding:0}
+.back:hover{color:var(--ink)}
+.rhead h1{font-size:24px;margin-right:auto}
+select.sel{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;max-width:240px}
+
+.perm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:16px;align-items:start}
+.ksec{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:14px;box-shadow:var(--sh);overflow:hidden}
+.ksec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.ksec-h h2{font-size:14px;letter-spacing:-.01em}
+.ksec-h .hint{font-size:11px;color:var(--muted-2);font-weight:400;margin-right:auto}
+.ksec-h .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ksec-h .ask{font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 7px;font-weight:700}
+.ksec-b{padding:14px 16px}
+.ksec-b.flush{padding:0}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;outline:none;width:100%}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#8FA8CC;box-shadow:0 0 0 3px rgba(42,78,140,.1)}
+.field textarea{resize:vertical;line-height:1.5}
+.field.wide{grid-column:1/-1}
+.field .fh{font-size:10.5px;color:var(--muted-2);margin-top:1px}
+.field input:disabled,.field select:disabled,.field textarea:disabled{background:#F7F9FC;color:var(--muted)}
+.perm input[type=checkbox]:disabled,.perm input[type=radio]:disabled{opacity:1;accent-color:#8FA8CC;cursor:not-allowed}
+.perm input[type=text]:disabled,.perm input[type=date]:disabled,.perm input[type=number]:disabled{color:var(--ink-2);background:#F7F9FC}
+
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;cursor:pointer}
+.chk input{margin:2px 0 0;flex:0 0 auto}
+.chk .t{display:block;font-weight:600;color:var(--ink)}
+.chk .d{display:block;font-size:10.5px;color:var(--muted-2)}
+
+.ktable{width:100%;border-collapse:collapse}
+.ktable th{text-align:left;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);padding:8px;border-bottom:1px solid var(--line);font-weight:800;background:#FAFBFD}
+.ktable td{padding:5px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.ktable tr:last-child td{border-bottom:0}
+.ktable input[type=text],.ktable input[type=date],.ktable input[type=number],.ktable select{border:1px solid transparent;background:transparent;border-radius:6px;padding:5px 7px;font-size:12.5px;width:100%;outline:none}
+.ktable input:hover,.ktable select:hover{border-color:var(--line)}
+.ktable input:focus,.ktable select:focus{border-color:#8FA8CC;background:#fff}
+.ktable input:disabled{background:transparent;color:var(--muted)}
+.ktable .r{text-align:right;white-space:nowrap}
+.ktable .c{text-align:center;width:52px}
+.ktable .ck{width:30px;text-align:center}
+.ktable .today{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);white-space:nowrap}
+
+.sumbox{background:#F7F9FC;border:1px solid var(--line);border-radius:12px;padding:14px 15px;position:sticky;top:120px}
+.sumtagline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sumnum{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.25}
+.sumnext{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.sumscope{font-size:11px;color:var(--muted-2);margin-top:8px;line-height:1.4}
+.sumacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.warnbox{border:1px solid #EBDCAE;background:var(--warn-soft);border-radius:11px;padding:12px 14px;font-size:12px;color:#6B4F08;margin-top:12px}
+.warnbox.ok{border-color:#CBE0D6;background:var(--ok-soft);color:var(--ok)}
+.warnbox h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:800}
+.warnbox ul{margin:0;padding-left:16px;line-height:1.45}
+.warnbox li{margin-bottom:4px}
+.warnbox p{margin:0}
+
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:10px;padding:10px 13px;font-size:12.5px;margin-bottom:14px}
+.banner.free{background:var(--accent-soft);border:1px solid #C6D3EA;color:var(--accent)}
+.banner.ok{background:var(--ok-soft);border:1px solid #CBE0D6;color:#14523F}
+.banner.lock{background:#FBF7EC;border:1px solid #EBDCAE;color:#6B4F08;margin-bottom:14px}
+.banner .sp{display:flex;gap:7px;flex-wrap:wrap}
+
+.sharegrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh);overflow:hidden}
+.panel-h{padding:11px 14px;border-bottom:1px solid var(--line-2);font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:10px;background:#FAFBFD}
+.panel-h .hint{font-weight:400;color:var(--muted-2)}
+.panel-b{padding:14px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13px}
+.opt input{margin:3px 0 0}
+.opt .t{font-weight:600;display:block}
+.opt .d{font-size:11px;color:var(--muted-2);display:block;line-height:1.4}
+.linkbox{display:flex;gap:6px;margin-top:6px}
+.linkbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:11px;background:#FAFBFD;outline:none}
+.linkmeta{font-size:10.5px;color:var(--muted-2);margin-top:6px}
+.prevwrap{background:#E8EBF1;border:1px solid var(--line);border-radius:13px;padding:10px;box-shadow:var(--sh)}
+.prevhd{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--muted);padding:0 2px 8px}
+.prevhd span{font-weight:400;color:var(--muted-2)}
+iframe{width:100%;height:820px;border:0;background:#fff;border-radius:9px;display:block}
+.prevnote{font-size:10.5px;color:var(--muted-2);padding:7px 2px 0}
+
+.planbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pl{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.pl.now{border-color:#9FB4D8;box-shadow:0 10px 26px rgba(42,78,140,.12)}
+.pl .nm{font-size:12.5px;font-weight:700;color:var(--muted)}
+.pl .amt{font-size:25px;font-weight:700;letter-spacing:-.03em;margin:5px 0 1px}
+.pl .amt span{font-size:12px;font-weight:600;color:var(--muted)}
+.pl .per{font-size:11px;color:var(--muted-2);min-height:16px}
+.pl ul{list-style:none;margin:10px 0 13px;padding:0;display:flex;flex-direction:column;gap:5px;font-size:11.8px}
+.pl li{display:flex;gap:6px;line-height:1.35}
+.pl li:before{content:"✓";color:var(--accent);font-weight:800}
+.pl li.off{color:var(--muted-2)}
+.pl li.off:before{content:"–";color:var(--muted-2)}
+.pl .btn{margin-top:auto;width:100%}
+.limtable{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.limtable th,.limtable td{padding:8px 11px;border-bottom:1px solid var(--line-2);text-align:left}
+.limtable th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);background:#FAFBFD}
+.limtable td:first-child{font-weight:600}
+
+.datagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--sh)}
+.dcard h3{font-size:13.5px;margin-bottom:5px}
+.dcard p{font-size:12px;color:var(--muted);margin-bottom:11px}
+.dcard .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.archlist .it{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12.5px}
+.archlist .it:last-child{border-bottom:0}
+.archlist .nm{font-weight:650;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archlist .dt{font-size:10.5px;color:var(--muted-2)}
+
+.iconbtn{border:0;background:none;padding:4px 6px;border-radius:6px;font-size:11px;color:var(--muted);cursor:pointer;font-weight:600}
+.iconbtn:hover{background:#EEF1F5;color:var(--ink)}
+.iconbtn.del:hover{background:var(--bad-soft);color:var(--bad)}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:540px;width:calc(100% - 28px);box-shadow:0 28px 70px rgba(18,22,31,.3)}
+dialog::backdrop{background:rgba(18,22,31,.42)}
+.dlg-h{padding:18px 20px 0}
+.dlg-h h3{font-size:17px}
+.dlg-b{padding:12px 20px 6px;font-size:13px;color:var(--ink-2);max-height:64vh;overflow:auto}
+.dlg-b ul{padding-left:17px;margin:8px 0}
+.dlg-b li{margin-bottom:5px}
+.dlg-b input[type=text],.dlg-b textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13px;outline:none;font-family:var(--mono)}
+.dlg-b textarea{resize:vertical;line-height:1.5;font-family:var(--sans)}
+.dlg-f{display:flex;gap:8px;justify-content:flex-end;padding:8px 20px 18px;flex-wrap:wrap}
+.hint{font-size:11px;color:var(--muted-2)}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 15px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.18s;z-index:80;max-width:92vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer.f{border-top:1px solid var(--line);padding:20px 0 30px;font-size:11px;color:var(--muted-2)}
+footer.f .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (max-width:1080px){
+  .sharegrid,.datagrid,.perm{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:1fr}
+  .sumbox{position:static}
+  iframe{height:660px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 14px}
+  .topright .chip.count{display:none}
+  .brand .cb{display:none}
+  .brand .pn{white-space:nowrap;font-size:14px}
+  .brand img{width:20px}
+  .planbox{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr}
+  table.reg thead{display:none}
+  table.reg tr{display:block;border-bottom:1px solid var(--line-2);padding:8px 0}
+  table.reg td{display:block;border:0;padding:2px 12px;width:auto!important;max-width:none!important}
+  table.reg td:before{content:attr(data-l);display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:800;margin-bottom:1px}
+  table.reg td.nolabel:before{display:none}
+  table.reg td.nolabel{padding-top:6px}
+  iframe{height:560px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="assets/corebridge_logo.png" alt="COREBRIDGE" onerror="this.style.display='none'">
+      <span class="cb">COREBRIDGE /</span><span class="pn">CloseProof</span>
+    </a>
+    <div class="topright">
+      <span class="chip count" id="countChip">0 records</span>
+      <span class="chip plan free" id="planChip">Free</span>
+    </div>
+  </div>
+  <nav class="tabs wrap">
+    <button data-view="register">Register <span class="n" id="nReg">0</span></button>
+    <button data-view="closeout">Close-out</button>
+    <button data-view="share">Certificate</button>
+    <button data-view="data">Data</button>
+    <button data-view="plan">Plan</button>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- REGISTER -->
+    <section id="view-register">
+      <div class="ph">
+        <div>
+          <h1>Close register</h1>
+          <div class="sub" id="regSub">Every project that ended, what is still open, and which deadline comes first.</div>
+        </div>
+        <div class="phr">
+          <button class="btn" id="btnSample">Load a sample register</button>
+          <button class="btn primary" id="btnNew">New close-out</button>
+        </div>
+      </div>
+      <div class="stats" id="regStats"></div>
+      <div class="searchbar">
+        <input id="regSearch" type="search" placeholder="Search a client, a project, a system" autocomplete="off">
+        <select id="regFilter" aria-label="Filter by status">
+          <option value="all">Everything</option>
+          <option value="attention">Needs attention</option>
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+          <option value="draft">Not closed</option>
+        </select>
+      </div>
+      <div id="regBody"></div>
+    </section>
+
+    <!-- CLOSE-OUT -->
+    <section id="view-closeout" class="hide">
+      <div id="permEmpty"></div>
+      <div id="permBody" class="hide">
+        <div class="rhead">
+          <button class="back" data-view="register">← Register</button>
+          <h1 id="permName">Close-out</h1>
+          <select class="sel" id="recSwitch" aria-label="Switch record"></select>
+          <button class="btn" data-view="share">The certificate →</button>
+        </div>
+
+        <div class="banner lock hide" id="heldBar">
+          <span id="heldText">Held on the free plan.</span>
+          <span class="sp">
+            <button class="btn sm" id="btnMakeActive">Make this the active record</button>
+            <button class="btn sm violet" data-buy="solo">See Solo</button>
+          </span>
+        </div>
+
+        <div class="perm" id="permLock">
+          <div>
+            <div class="ksec">
+              <div class="ksec-h"><h2>Who and what</h2><span class="hint">The first lines your client reads</span></div>
+              <div class="ksec-b">
+                <div class="fields">
+                  <div class="field"><label for="fClient">Client</label><input id="fClient" data-f="client" type="text" placeholder="Northwind Coffee"></div>
+                  <div class="field"><label for="fProject">Project</label><input id="fProject" data-f="project" type="text" placeholder="Spring menu landing page"></div>
+                  <div class="field"><label for="fContact">Person at the client</label><input id="fContact" data-f="contact" type="text" placeholder="Sam Okafor"><span class="fh">Who receives the certificate and confirms it.</span></div>
+                  <div class="field"><label for="fRole">Their role</label><input id="fRole" data-f="role" type="text" placeholder="Head of Brand"></div>
+                  <div class="field wide"><label for="fBrief">What the project was</label><input id="fBrief" data-f="brief" type="text" placeholder="One landing page: copy, layout and the built page"></div>
+                  <div class="field"><label for="fBy">Prepared by</label><input id="fBy" data-f="by" type="text" placeholder="Rosa Lindqvist — design and build"></div>
+                  <div class="field"><label for="fReply">Where to reply</label><input id="fReply" data-f="reply" type="text" placeholder="rosa@lindqvist.studio"><span class="fh">Printed on the certificate, for the fix window.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>Dates, windows and promises</h2><span class="hint">Everything else is counted from the day the project ended</span></div>
+              <div class="ksec-b">
+                <div class="fields">
+                  <div class="field"><label for="fEnded">Project ended on</label><input id="fEnded" data-f="ended" type="date"><span class="fh">Empty means the register treats this as not closed.</span></div>
+                  <div class="field"><label for="fRetention">Contract window for their data</label><input id="fRetention" data-f="retention" type="number" min="0" max="365" step="1"><span class="fh">Days after the end date. 30 is the usual clause.</span></div>
+                  <div class="field"><label for="fBackup">Backups fall out after</label><input id="fBackup" data-f="backupDays" type="number" min="0" max="400" step="1"><span class="fh">Days. Printed as the date your backups expire.</span></div>
+                  <div class="field"><label for="fFix">Anything wrong is fixed within</label><input id="fFix" data-f="fix" type="number" min="1" max="30" step="1"><span class="fh">Business days. Three is a promise people believe.</span></div>
+                </div>
+                <p class="hint" style="margin:10px 0 0" id="clockLine">—</p>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>1. Access revoked</h2><span class="hint">Every system you could reach</span><span class="ask">Can they still get in?</span></div>
+              <div class="ksec-b">
+                <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="fAccessNone" data-f="accessnone"><span><span class="t">I was never given access to a system of theirs</span><span class="d">No password, no admin account, no key to a service that holds their data.</span></span></label>
+                <div style="overflow-x:auto"><table class="ktable" id="accessTable"></table></div>
+                <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap"><button class="btn sm" id="btnAddAccess">Add a system</button><span class="hint" id="accessCount"></span></div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>2. Files handed over</h2><span class="hint">What they received and where it lives</span><span class="ask">Where is the work?</span></div>
+              <div class="ksec-b">
+                <div style="overflow-x:auto"><table class="ktable" id="deliverTable"></table></div>
+                <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap"><button class="btn sm" id="btnAddDeliver">Add a handover</button><span class="hint" id="deliverCount"></span></div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>3. Domain, repository, licences</h2><span class="hint">What moves into their name</span><span class="ask">Whose account is it on?</span></div>
+              <div class="ksec-b">
+                <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="fTransferNone" data-f="transfernone"><span><span class="t">Nothing moves — it all stays with me</span><span class="d">The domain, the hosting, the repository and the licences stay yours, as the contract has them.</span></span></label>
+                <div style="overflow-x:auto"><table class="ktable" id="transferTable"></table></div>
+                <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap"><button class="btn sm" id="btnAddTransfer">Add a transfer</button><span class="hint" id="transferCount"></span></div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>4. Their data returned or deleted</h2><span class="hint">What you held, what happened, by when</span><span class="ask">Is my data gone?</span></div>
+              <div class="ksec-b">
+                <div class="fields">
+                  <div class="field wide"><label for="fDataWhat">What you held</label><input id="fDataWhat" data-f="datawhat" type="text" placeholder="Their menu copy, 38 product photos and a price sheet"></div>
+                  <div class="field"><label for="fMethod">What happened</label><select id="fMethod" data-f="method">
+                    <option value="">Not recorded yet</option>
+                    <option value="deleted">Deleted from our systems</option>
+                    <option value="returned">Returned to them, then deleted here</option>
+                    <option value="retained">Kept, with a date it goes</option>
+                    <option value="none">None held</option>
+                  </select></div>
+                  <div class="field" id="wDataOn"><label for="fDataOn">Date it was done</label><input id="fDataOn" data-f="dataon" type="date"></div>
+                  <div class="field" id="wDataUntil"><label for="fDataUntil">Date the kept data goes</label><input id="fDataUntil" data-f="datauntil" type="date"></div>
+                  <div class="field wide" id="wDataWhere"><label for="fDataWhere">Where it was returned to</label><input id="fDataWhere" data-f="datawhere" type="text" placeholder="Their Google Drive, folder “Northwind handover”"></div>
+                  <div class="field wide" id="wDataWhy"><label for="fDataWhy">Why it is still here</label><input id="fDataWhy" data-f="datawhy" type="text" placeholder="Kept while the spring launch runs, then deleted"></div>
+                </div>
+                <p class="hint" style="margin:11px 0 0" id="dataFacts">—</p>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>5. Support, and when it ends</h2><span class="hint">The last day a defect is your problem</span><span class="ask">Are you still fixing this in March?</span></div>
+              <div class="ksec-b">
+                <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="fWarOn" data-f="waron"><span><span class="t">A support and defect period was included</span><span class="d">Leave it off and the certificate says the work is handed over as it stands.</span></span></label>
+                <div class="fields">
+                  <div class="field"><label for="fWarUntil">Last day</label><input id="fWarUntil" data-f="waruntil" type="date"></div>
+                  <div class="field"><label for="fWarReply">Answer within, business days</label><input id="fWarReply" data-f="warreply" type="number" min="1" max="30" step="1"></div>
+                  <div class="field wide"><label for="fWarCovers">What it covers</label><input id="fWarCovers" data-f="warcovers" type="text" placeholder="Layout fixes and browser bugs in what was delivered"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>6. Confidentiality re-confirmed</h2><span class="hint">What stays quiet, and who can release it</span><span class="ask">Can I talk about this?</span></div>
+              <div class="ksec-b">
+                <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="fNdaOn" data-f="ndaon"><span><span class="t">Confidentiality still applies to this work</span><span class="d">Adds the block to the certificate and asks you for the date you confirmed it in writing.</span></span></label>
+                <div class="fields">
+                  <div class="field"><label for="fNdaAck">Confirmed in writing on</label><input id="fNdaAck" data-f="ndaack" type="date"><span class="fh">The sixth element. An undated re-confirmation does not count.</span></div>
+                  <div class="field"><label for="fNdaUntil">Until</label><input id="fNdaUntil" data-f="ndauntil" type="date"><span class="fh">Empty means “for as long as the contract says”.</span></div>
+                  <div class="field"><label for="fNdaRelease">Who can release it</label><input id="fNdaRelease" data-f="ndarelease" type="text" placeholder="Sam Okafor, Head of Brand"></div>
+                  <div class="field"><label for="fNdaWhat">What it covers</label><input id="fNdaWhat" data-f="ndawhat" type="text" placeholder="the price sheet and the launch date"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>The six statements</h2><span class="hint">Printed on the certificate, ticked or blank</span></div>
+              <div class="ksec-b"><div class="checks" id="statList"></div>
+                <p class="hint" style="margin:11px 0 0">A statement you switch off prints as a blank line with “not part of this record”. The certificate never becomes a contract, never widens what your agreement took away, and is not legal advice.</p>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>Notes</h2><span class="hint">One for the client, one for you</span></div>
+              <div class="ksec-b">
+                <div class="fields">
+                  <div class="field wide"><label for="fNote">Note on the certificate</label><textarea id="fNote" data-f="note" rows="3" placeholder="What the client should know that the six elements do not say."></textarea></div>
+                  <div class="field wide"><label for="fInternal">Internal note, never sent</label><textarea id="fInternal" data-f="internal" rows="2" placeholder="What they said on the call. What to check when they ask for proof."></textarea></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ksec">
+              <div class="ksec-h"><h2>What happened</h2><span class="hint">Dated lines, kept as the project closed</span>
+                <div class="acts"><button class="btn sm primary" id="btnAddLog">Add a line</button></div>
+              </div>
+              <div class="ksec-b flush"><div style="overflow-x:auto"><table class="ktable" id="logTable"></table></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sumbox">
+              <div class="sumtagline"><span class="stag ok" id="sumTag">Open</span><span class="tiny muted" id="sumProg">—</span></div>
+              <div class="sumnum" id="sumNext">—</div>
+              <div class="sumscope" id="sumScope"></div>
+              <div class="sumacts">
+                <button class="btn sm violet" id="btnIssue">Issue the certificate</button>
+                <button class="btn sm" id="btnConfirm">Record their confirmation</button>
+              </div>
+            </div>
+            <div class="warnbox" id="warnBox"></div>
+            <div class="ksec" style="margin-top:12px">
+              <div class="ksec-h"><h2>Dates on this record</h2></div>
+              <div class="ksec-b"><div class="tiny muted" style="line-height:1.6" id="dateFacts"></div></div>
+            </div>
+            <div class="ksec" style="margin-top:12px">
+              <div class="ksec-h"><h2>The six, at a glance</h2></div>
+              <div class="ksec-b"><div class="tiny" id="railMini" style="line-height:1.7"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section id="view-share" class="hide">
+      <div class="ph">
+        <div><h1>The certificate</h1><div class="sub">One link per close-out. No account for the client, no download, prints as one A4 page.</div></div>
+        <div class="phr"><a class="btn" href="index.html">Back to the site</a></div>
+      </div>
+      <div id="shareLock"></div>
+      <div id="shareEmpty"></div>
+      <div id="shareBody" class="hide">
+        <div id="shareBanner"></div>
+        <div class="sharegrid">
+          <div>
+            <div class="panel">
+              <div class="panel-h"><span>What travels in the link</span><span class="hint">the certificate itself</span></div>
+              <div class="panel-b">
+                <label class="opt"><input type="checkbox" id="incLog"><span><span class="t">Include the history</span><span class="d">Dated lines make the close-out checkable, and make the link longer.</span></span></label>
+                <label class="opt"><input type="checkbox" id="incNote"><span><span class="t">Include your note</span><span class="d">Off leaves the six elements, the statements and the dates.</span></span></label>
+                <p class="hint" style="margin:8px 0 0">The six elements, the dates and the six statements are always included. They are the certificate.</p>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:14px">
+              <div class="panel-h"><span>The link</span><span class="hint">a snapshot, not a live page</span></div>
+              <div class="panel-b">
+                <div class="linkbox"><input id="shareLink" type="text" readonly value=""><button class="btn primary" id="btnCopyLink">Copy</button></div>
+                <div class="linkmeta" id="linkMeta">Building the link…</div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:11px">
+                  <button class="btn" id="btnOpen">Open the certificate</button>
+                  <button class="btn" id="btnPrint">Print or save as PDF</button>
+                </div>
+                <p class="hint" style="margin-top:12px">The certificate travels inside the link, so it opens with no server and no login, and the page says plainly that nothing reaches you until the client sends the line back. The printed sheet is one A4 page; the dated history stays in the link. If the record changes, copy a new link.</p>
+              </div>
+            </div>
+            <div class="warnbox" id="warnBox2" style="margin-top:14px"></div>
+          </div>
+          <div class="prevwrap">
+            <div class="prevhd"><span>Preview</span><span>exactly what the client opens</span></div>
+            <iframe id="shareFrame" title="Certificate preview" src="about:blank"></iframe>
+            <div class="prevnote">Printing from this page gives the same A4 sheet the client can save. The confirmation line at the bottom is filled in by them, on their screen.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="view-data" class="hide">
+      <div class="ph">
+        <div><h1>Data</h1><div class="sub">Your records live in this browser. These buttons move them in and out.</div></div>
+      </div>
+      <div class="ksec">
+        <div class="ksec-h"><h2>Your details</h2><span class="hint">the default on a new close-out</span></div>
+        <div class="ksec-b"><div class="fields">
+          <div class="field"><label for="fStudio">Your name or studio</label><input id="fStudio" type="text" placeholder="Rosa Lindqvist — design and build"></div>
+          <div class="field"><label for="fStudioReply">Where to reply</label><input id="fStudioReply" type="text" placeholder="rosa@lindqvist.studio"></div>
+        </div></div>
+      </div>
+      <div class="datagrid">
+        <div class="dcard">
+          <h3>Backup</h3>
+          <p>A JSON file with every close-out, every system, every date. Keep it somewhere you trust; it opens in any browser you load this page in.</p>
+          <div class="row"><button class="btn primary" id="btnExportJson">Download JSON</button><button class="btn" id="btnImportJson">Import JSON</button><input id="jsonFile" type="file" accept=".json,application/json" class="hide"></div>
+        </div>
+        <div class="dcard">
+          <h3>The register as a spreadsheet</h3>
+          <p>One row per project: status, elements done, data date, the deadline the contract sets, support end, confirmation and the next thing to do.</p>
+          <div class="row"><button class="btn" id="btnExportCsv">Download CSV</button></div>
+        </div>
+        <div class="dcard">
+          <h3>Saved versions</h3>
+          <p>Save a copy before a big change. Free keeps none; Solo and Lifetime keep 10 per record and put one back.</p>
+          <div class="row"><button class="btn" id="btnSaveVersion">Save a version</button><span class="hint" id="verCount"></span></div>
+        </div>
+        <div class="dcard">
+          <h3>This browser</h3>
+          <p id="storeNote">—</p>
+          <div class="row"><button class="btn danger" id="btnReset">Delete everything in this browser</button></div>
+        </div>
+      </div>
+      <div class="ksec" style="margin-top:14px">
+        <div class="ksec-h"><h2>Versions saved</h2><span class="hint" id="archHint"></span></div>
+        <div class="ksec-b archlist" id="archList"></div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="view-plan" class="hide">
+      <div class="ph">
+        <div><h1>Plan</h1><div class="sub" id="planSub">Free: one close-out, a watermarked PDF.</div></div>
+        <div class="phr"><span class="chip plan free" id="planChip2">Free</span></div>
+      </div>
+      <p class="small muted" id="checkoutNotice" style="margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff"></p>
+      <div class="planbox">
+        <div class="pl"><div class="nm">Free</div><div class="amt">$0</div><div class="per">no card, no expiry</div>
+          <ul><li>One close-out, active at a time</li><li>All six elements and all six statements</li><li>A certificate link with a small footer</li><li>Watermarked A4 PDF</li><li>JSON backup</li></ul></div>
+        <div class="pl now"><div class="nm">Solo</div><div class="amt">$7 <span>/ month</span></div><div class="per">unlimited close-outs · cancel any time</div>
+          <ul><li>Everything in Free, unlimited</li><li>No footer, no watermark</li><li>The register as CSV</li><li>Saved versions, 10 per record</li><li>7-day money-back guarantee</li></ul>
+          <button class="btn violet" data-buy="solo">Get Solo — $7/month</button></div>
+        <div class="pl"><div class="nm">Lifetime</div><div class="amt">$12 <span>once</span></div><div class="per">the same as Solo, paid once</div>
+          <ul><li>Unlimited close-outs, no renewal</li><li>No footer, no watermark</li><li>CSV register and versions</li><li>7-day money-back guarantee</li></ul>
+          <button class="btn primary" data-buy="life">Get Lifetime — $12</button></div>
+      </div>
+      <div class="ksec">
+        <div class="ksec-h"><h2>What the plans actually change</h2><span class="hint">no usage metering, no per-seat maths</span></div>
+        <div class="ksec-b flush"><table class="limtable" id="limTable"></table></div>
+      </div>
+      <div class="ksec">
+        <div class="ksec-h"><h2>Licence</h2><span class="hint">a key from your receipt turns a paid plan on in this browser</span></div>
+        <div class="ksec-b">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn primary" id="btnLicense">Enter a licence key</button>
+            <button class="btn" id="btnCheckout">Where to buy</button>
+          </div>
+          <p class="small muted" style="margin:0 0 6px" id="licState">No licence in this browser.</p>
+          <p class="hint" id="licHint">A key from a receipt is checked here. If a key stops working, write to the address at the bottom and you will get an answer.</p>
+        </div>
+      </div>
+      <div class="ksec">
+        <div class="ksec-h"><h2>Prices, plainly</h2></div>
+        <div class="ksec-b">
+          <p class="small">Solo is $7 a month, or $5 a month with the launch code <b class="mono">EARLYBIRD</b> while that coupon is running. The standard price stays on the page next to it; the code is a discount, not a countdown. Lifetime is $12 once, which is less than two months of Solo, because this build costs us nothing to run and a one-off price suits a tool you open when a project ends.</p>
+          <p class="small muted" style="margin:0" id="priceNote">Prices are in US dollars. If a price changes later, anyone already paying keeps the price they signed up at.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="f">
+  <div class="wrap in">
+    <span>Operated by COREBRIDGE · <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> · email only, no phone support</span>
+    <span>Your records stay in this browser unless you export them or send a link.</span>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <div class="dlg-h"><h3 id="dlgTitle"></h3></div>
+  <div class="dlg-b" id="dlgBody"></div>
+  <div class="dlg-f" id="dlgFoot"></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="close.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var STORE='cp_state_v1';
+var DEMO=null;
+var PLANS={
+  free:{records:1,csv:false,archive:0,branding:true,label:'Free'},
+  solo:{records:999,csv:true,archive:10,branding:false,label:'Solo'},
+  life:{records:999,csv:true,archive:10,branding:false,label:'Lifetime'}
+};
+
+function str(v,d){return String(v==null?(d||''):v);}
+function blankAccessRow(){return {system:'',account:'',removed:false,on:''};}
+function blankDeliverRow(){return {what:'',where:'',done:false,on:''};}
+function blankTransferRow(){return {kind:'domain',what:'',to:'',moved:false,on:''};}
+
+/* ---------------- state ---------------- */
+function blankRecord(){
+  return {id:'r'+CP.uid(),client:'',contact:'',role:'',project:'',brief:'',by:'',reply:'',
+    ended:'',retention:'30',backupDays:'35',fix:'3',
+    access:{none:false,rows:[]},
+    deliver:{rows:[]},
+    transfer:{none:false,rows:[]},
+    data:{what:'',method:'',on:'',until:'',where:'',why:''},
+    warranty:{on:false,until:'',covers:'',reply:'5'},
+    nda:{on:false,until:'',release:'',ack:'',what:''},
+    stats:'111111',issuedAt:'',confirmed:'',confirmedBy:'',
+    note:'',internal:'',log:[],updated:new Date().toISOString()};
+}
+function blankState(){
+  return {v:1,license:null,settings:{studio:'',reply:''},free:{active:''},records:[],sel:'',archive:[],
+    ui:{view:'register',q:'',filter:'all',incLog:false,incNote:true}};
+}
+var state=blankState();
+
+function normRows(list,blank,keys){
+  return (Array.isArray(list)?list:[]).map(function(x){
+    var o=blank();
+    keys.forEach(function(k){ if(typeof o[k]==='boolean') o[k]=!!x[k]; else o[k]=str(x[k],o[k]); });
+    return o;
+  });
+}
+function normRecord(p){
+  p=p||{};
+  var o=blankRecord();
+  o.id=p.id||o.id;
+  ['client','contact','role','project','brief','by','reply','ended','retention','backupDays','fix',
+   'stats','issuedAt','confirmed','confirmedBy','note','internal'].forEach(function(k){
+    o[k]=str(p[k],o[k]);
+  });
+  if(!/^[01]{6}$/.test(o.stats)) o.stats='111111';
+  o.access={none:!!(p.access&&p.access.none),rows:normRows(p.access&&p.access.rows,blankAccessRow,['system','account','removed','on'])};
+  o.deliver={rows:normRows(p.deliver&&p.deliver.rows,blankDeliverRow,['what','where','done','on'])};
+  o.transfer={none:!!(p.transfer&&p.transfer.none),rows:normRows(p.transfer&&p.transfer.rows,blankTransferRow,['kind','what','to','moved','on'])};
+  o.data={what:str((p.data||{}).what),method:str((p.data||{}).method),on:str((p.data||{}).on),
+    until:str((p.data||{}).until),where:str((p.data||{}).where),why:str((p.data||{}).why)};
+  o.warranty={on:!!(p.warranty&&p.warranty.on),until:str((p.warranty||{}).until),
+    covers:str((p.warranty||{}).covers),reply:str((p.warranty||{}).reply,'5')};
+  o.nda={on:!!(p.nda&&p.nda.on),until:str((p.nda||{}).until),release:str((p.nda||{}).release),
+    ack:str((p.nda||{}).ack),what:str((p.nda||{}).what)};
+  o.log=(p.log||[]).map(function(l){return {date:str(l.date),what:str(l.what)};});
+  o.updated=p.updated||new Date().toISOString();
+  return o;
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(STORE); if(!raw) return false;
+    var o=JSON.parse(raw); if(!o||!Array.isArray(o.records)) return false;
+    var base=blankState();
+    state=Object.assign(base,o);
+    state.settings=Object.assign({studio:'',reply:''},o.settings||{});
+    state.free=Object.assign({active:''},o.free||{});
+    state.ui=Object.assign(base.ui,o.ui||{});
+    state.records=(o.records||[]).map(normRecord);
+    state.archive=Array.isArray(o.archive)?o.archive:[];
+    /* A licence written by another build, or by hand, has to pass this build's
+       checksum; a key that does not is dropped rather than left holding a plan open. */
+    if(state.license&&state.license.verified!=='server'&&!keyChecksumOk(state.license.key)) state.license=null;
+    if(!state.sel||!state.records.some(function(r){return r.id===state.sel;})) state.sel=state.records[0]?state.records[0].id:'';
+    return true;
+  }catch(e){return false;}
+}
+var saveT=null;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(function(){
+    try{localStorage.setItem(STORE,JSON.stringify(state));}
+    catch(e){toast('Could not save: browser storage is full or blocked.');}
+  },90);
+}
+function sel(){return state.records.filter(function(r){return r.id===state.sel;})[0]||null;}
+function touch(){var r=sel(); if(r) r.updated=new Date().toISOString();}
+function findRecord(id){return state.records.filter(function(r){return r.id===id;})[0]||null;}
+
+/* ---------------- entitlement ---------------- */
+function ent(){
+  if(DEMO) return {plan:DEMO,demo:true};
+  var l=state.license;
+  if(!l) return {plan:'free'};
+  if(l.kind==='life') return {plan:'life'};
+  if(l.kind==='solo'){
+    if(l.expiresAt&&new Date(l.expiresAt)>new Date()) return {plan:'solo'};
+    return {plan:'free',expired:true};
+  }
+  return {plan:'free'};
+}
+function lim(){return PLANS[ent().plan]||PLANS.free;}
+function paid(){return ent().plan!=='free';}
+
+/* ---------------- the free plan's one active record ----------------
+   The free plan holds one close-out that is live. Any other record on a free
+   browser — from the sample, from an import, or from a licence that ran out — is
+   held: readable, never sendable, and swapped in with one press. That is what
+   makes "one record" true even when the register shows three. */
+function activeId(){
+  if(paid()) return '';
+  if(state.free.active&&findRecord(state.free.active)) return state.free.active;
+  return state.records[0]?state.records[0].id:'';
+}
+function isHeld(r){ return !!r&&!paid()&&r.id!==activeId(); }
+function setActive(id){
+  if(paid()) return;
+  state.free.active=id;
+  save();
+}
+
+/* ---------------- view ---------------- */
+function setView(v){state.ui.view=v;render();window.scrollTo(0,0);}
+function render(){
+  var e=ent(),L=PLANS[e.plan];
+  $('#planChip').textContent=L.label+(DEMO?' · demo':'')+(e.expired?' (expired)':'');
+  $('#planChip').className='chip plan'+(e.plan==='free'?' free':'');
+  $('#planChip2').textContent=L.label+(DEMO?' · demo':'')+(e.expired?' (expired)':'');
+  $('#planChip2').className='chip plan'+(e.plan==='free'?' free':'');
+  $('#countChip').textContent=paid()
+    ?state.records.length+' records'
+    :(state.records.length===0?'0 of 1 close-out':(state.records.length===1?'1 of 1 close-out':state.records.length+' records · 1 active'));
+  $('#nReg').textContent=state.records.length;
+  $('#regSub').textContent=paid()
+    ?'Every project that ended, what is still open, and which deadline comes first. '+L.label+' holds as many as you close.'
+    :'Every project that ended, and the deadline that comes first. The free plan keeps one close-out active; the rest are held until you swap them.';
+  $$('nav.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.view===state.ui.view);});
+  ['register','closeout','share','data','plan'].forEach(function(v){$('#view-'+v).classList.toggle('hide',state.ui.view!==v);});
+  renderRegister();
+  renderPermission();
+  if(state.ui.view==='share'){renderShareShell();refreshShare();}
+  renderData();
+  renderPlan();
+  save();
+}
+
+/* ---------------- register ---------------- */
+function matches(r,q){
+  if(!q) return true;
+  q=q.toLowerCase();
+  var hay=[r.client,r.project,r.brief,r.contact,r.role,r.by,r.note,r.internal,
+    (r.data||{}).what,(r.data||{}).where,
+    CP.accessRows(r).map(function(x){return x.system+' '+x.account;}).join(' '),
+    CP.deliverRows(r).map(function(x){return x.what+' '+x.where;}).join(' '),
+    CP.transferRows(r).map(function(x){return x.what+' '+x.to;}).join(' ')].join(' ').toLowerCase();
+  return hay.indexOf(q)>-1;
+}
+function filterRecords(){
+  var f=state.ui.filter||'all', q=(state.ui.q||'').trim();
+  return state.records.filter(function(r){
+    if(!matches(r,q)) return false;
+    var k=CP.status(r).k;
+    if(f==='all') return true;
+    if(f==='attention') return k==='overdue'||k==='unconfirmed'||k==='deleteSoon'||k==='warrantySoon';
+    if(f==='open') return k==='open';
+    if(f==='closed') return k==='closed';
+    if(f==='draft') return k==='draft';
+    return true;
+  });
+}
+function pipRow(r){
+  var p=CP.progress(r);
+  var h='<span class="pips" aria-hidden="true">';
+  CP.ELEMENTS.forEach(function(e){ h+='<span class="pip'+(p.state[e.k]?' on':'')+'"></span>'; });
+  return h+'</span>';
+}
+function renderRegister(){
+  var counts={open:0,attention:0,closed:0,draft:0}, total=state.records.length;
+  state.records.forEach(function(r){
+    var k=CP.status(r).k;
+    if(k==='open') counts.open++;
+    if(k==='overdue'||k==='unconfirmed'||k==='deleteSoon'||k==='warrantySoon') counts.attention++;
+    if(k==='closed') counts.closed++;
+    if(k==='draft') counts.draft++;
+  });
+  var f=state.ui.filter||'all';
+  $('#regStats').innerHTML=[
+    ['all','Close-outs',total,''],
+    ['attention','Needs a look',counts.attention,counts.attention?'warn':''],
+    ['open','Open',counts.open,''],
+    ['closed','Closed',counts.closed,'']
+  ].map(function(s){
+    return '<button class="stat '+(s[3]||'')+(f===s[0]?' on':'')+'" data-filt="'+s[0]+'">'+
+      '<span class="k">'+s[1]+'</span><span class="v">'+s[2]+'</span></button>';
+  }).join('');
+  $('#regSearch').value=state.ui.q||'';
+  $('#regFilter').value=f;
+
+  var list=filterRecords();
+  var body=$('#regBody');
+  if(!state.records.length){
+    body.innerHTML='<div class="empty"><h3>No close-outs yet</h3>'+
+      '<p>One close-out per project: what you could reach, what you handed over, what moved, what happened to their data, when support ends and what stays confidential. Six elements, and the certificate is ready.</p>'+
+      '<div class="row"><button class="btn primary" data-new="1">New close-out</button><button class="btn" data-sample="1">Load the sample register</button></div></div>';
+    return;
+  }
+  if(!list.length){
+    body.innerHTML='<div class="empty"><p style="margin:0">Nothing matches that. Clear the search or pick another filter.</p></div>';
+    return;
+  }
+  var rows=list.map(function(r){
+    var st=CP.status(r), p=CP.progress(r), held=isHeld(r), dl=CP.dataDeadline(r);
+    return '<tr data-open="'+r.id+'">'+
+      '<td data-l="Client" class="who"><b>'+CP.esc(r.client||'No client yet')+(held?'<span class="heldtag">Held</span>':'')+'</b><span>'+CP.esc(r.project||'Untitled project')+'</span></td>'+
+      '<td data-l="Status"><span class="stag '+st.tone+'">'+CP.esc(st.label)+'</span></td>'+
+      '<td data-l="Close-out">'+pipRow(r)+'<span class="tiny muted">'+p.done+' of '+p.total+'</span></td>'+
+      '<td data-l="Their data" class="end">'+(CP.dataClosed(r)?(r.data.method==='none'?'none held':(r.data.on?CP.esc(CP.fmtDate(r.data.on)):'done')):(dl?CP.esc(CP.fmtDate(dl)):'—'))+'</td>'+
+      '<td data-l="Next" class="nx '+(st.tone==='warn'?'warn':st.tone==='bad'?'bad':'')+'">'+CP.esc(st.next)+'</td>'+
+      '<td data-l="" class="nolabel" style="text-align:right;white-space:nowrap">'+
+        '<button class="iconbtn" data-dupe="'+r.id+'">Duplicate</button>'+
+        '<button class="iconbtn del" data-del="'+r.id+'">Delete</button></td>'+
+    '</tr>';
+  }).join('');
+  body.innerHTML='<div class="tablewrap"><table class="reg"><thead><tr>'+
+    '<th>Client and project</th><th>Status</th><th>Close-out</th><th>Their data</th><th>Next</th><th></th>'+
+    '</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    (function(){
+      var n=state.records.filter(function(r){
+        var e=CP.dataDeadline(r);
+        if(!e||CP.dataClosed(r)) return false;
+        var d=CP.daysBetween(CP.today(),e);
+        return d!=null&&d>=0&&d<=21;
+      }).length;
+      var tail='<p class="hint" style="margin-top:10px">'+n+' close-out'+(n===1?'':'s')+' reach'+(n===1?'es':'')+
+        ' the data deadline within 21 days. The register says so before the client has to.</p>';
+      if(!paid()){
+        var a=findRecord(activeId());
+        tail+='<p class="hint">Free plan: '+(a?CP.esc(a.client||a.project||'one record'):'nothing')+
+          ' is the active close-out. The others are held — one press on a record makes it the active one, and nothing is lost.</p>';
+      }
+      return tail;
+    })();
+}
+
+/* ---------------- close-out editor ---------------- */
+function makeActive(id,then){
+  var r=findRecord(id);
+  if(!r){toast('That record is gone.');return;}
+  setActive(id);
+  render();
+  if(then==='share'){state.ui.view='share';}
+  render();
+  toast('“'+(r.project||r.client||'This record')+'” is the active close-out');
+}
+function renderPermission(){
+  var r=sel();
+  if(!r){
+    $('#permBody').classList.add('hide');$('#permEmpty').classList.remove('hide');
+    $('#permEmpty').innerHTML='<div class="empty" style="margin-top:26px"><h3>No close-out open</h3>'+
+      '<p>The six elements, the certificate and the statements all work from one close-out. Create one first.</p>'+
+      '<div class="row"><button class="btn primary" data-new="1">New close-out</button><button class="btn" data-view="register">See the register</button></div></div>';
+    return;
+  }
+  $('#permEmpty').classList.add('hide');$('#permBody').classList.remove('hide');
+  $('#permName').textContent=r.project||'Untitled project';
+  $('#recSwitch').innerHTML=state.records.map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===r.id?' selected':'')+'>'+CP.esc(x.project||'Untitled project')+(isHeld(x)?' (held)':'')+'</option>';}).join('');
+
+  $('#fClient').value=r.client;$('#fContact').value=r.contact;$('#fRole').value=r.role;
+  $('#fProject').value=r.project;$('#fBrief').value=r.brief;$('#fBy').value=r.by;$('#fReply').value=r.reply;
+  $('#fEnded').value=r.ended;$('#fRetention').value=r.retention;$('#fBackup').value=r.backupDays;$('#fFix').value=r.fix;
+  $('#fAccessNone').checked=!!r.access.none;
+  $('#fTransferNone').checked=!!r.transfer.none;
+  $('#fDataWhat').value=r.data.what;$('#fMethod').value=r.data.method;
+  $('#fDataOn').value=r.data.on;$('#fDataUntil').value=r.data.until;
+  $('#fDataWhere').value=r.data.where;$('#fDataWhy').value=r.data.why;
+  $('#fWarOn').checked=!!r.warranty.on;$('#fWarUntil').value=r.warranty.until;
+  $('#fWarCovers').value=r.warranty.covers;$('#fWarReply').value=r.warranty.reply;
+  $('#fNdaOn').checked=!!r.nda.on;$('#fNdaAck').value=r.nda.ack;$('#fNdaUntil').value=r.nda.until;
+  $('#fNdaRelease').value=r.nda.release;$('#fNdaWhat').value=r.nda.what;
+  $('#fNote').value=r.note;$('#fInternal').value=r.internal;
+
+  renderAccess(r);renderDeliver(r);renderTransfer(r);renderStats(r);renderLog(r);
+  syncMethodFields();syncWarrantyFields();syncNdaFields();
+  updateSummary();
+
+  var held=isHeld(r);
+  $('#heldBar').classList.toggle('hide',!held);
+  if(held){
+    $('#heldText').innerHTML='<b>Held on the free plan.</b> The free plan keeps one close-out active at a time, and this is not the one. '+
+      'It can be read, and it cannot be edited or sent. Making it active moves the other record to held; nothing is deleted.';
+  }
+  $$('#permLock input, #permLock select, #permLock textarea').forEach(function(el){el.disabled=held;});
+  $$('#permLock button').forEach(function(el){el.disabled=held;});
+}
+function renderAccess(r){
+  var rows=r.access.rows, t=$('#accessTable');
+  var head='<thead><tr><th>System</th><th>Account we used</th><th class="ck">Gone</th><th class="c">Date</th><th></th></tr></thead>';
+  var body=rows.map(function(x,i){
+    return '<tr>'+
+      '<td><input type="text" list="sysList" data-a="access" data-i="'+i+'" data-k="system" value="'+CP.esc(x.system)+'" placeholder="GitHub"></td>'+
+      '<td><input type="text" data-a="access" data-i="'+i+'" data-k="account" value="'+CP.esc(x.account)+'" placeholder="admin@yourstudio.com"></td>'+
+      '<td class="ck"><input type="checkbox" data-a="access" data-i="'+i+'" data-k="removed"'+(x.removed?' checked':'')+' aria-label="Access removed"></td>'+
+      '<td class="c"><input type="date" data-a="access" data-i="'+i+'" data-k="on" value="'+CP.esc(x.on)+'"></td>'+
+      '<td class="r"><button class="iconbtn del" data-xdel="access" data-i="'+i+'" title="Remove">✕</button></td>'+
+    '</tr>';
+  }).join('');
+  t.innerHTML=head+'<tbody>'+(body||'<tr><td colspan="5" style="padding:14px;color:var(--muted-2);font-size:12.5px">No system listed. Add every account, key and admin login you were given, even the one you only used for a day.</td></tr>')+'</tbody>';
+  $('#accessCount').textContent = r.access.none
+    ? '“No access” is ticked — the list is not used on the certificate.'
+    : rows.length+' listed · '+(rows.length-CP.openAccess(r).length)+' revoked';
+  $('#fAccessNone').checked=!!r.access.none;
+}
+function renderDeliver(r){
+  var rows=r.deliver.rows, t=$('#deliverTable');
+  var head='<thead><tr><th>What you handed over</th><th>Where it lives now</th><th class="ck">Done</th><th class="c">Date</th><th></th></tr></thead>';
+  var body=rows.map(function(x,i){
+    return '<tr>'+
+      '<td><input type="text" data-a="deliver" data-i="'+i+'" data-k="what" value="'+CP.esc(x.what)+'" placeholder="The built page, imported into your CMS"></td>'+
+      '<td><input type="text" data-a="deliver" data-i="'+i+'" data-k="where" value="'+CP.esc(x.where)+'" placeholder="Their site, or a shared folder"></td>'+
+      '<td class="ck"><input type="checkbox" data-a="deliver" data-i="'+i+'" data-k="done"'+(x.done?' checked':'')+' aria-label="Handed over"></td>'+
+      '<td class="c"><input type="date" data-a="deliver" data-i="'+i+'" data-k="on" value="'+CP.esc(x.on)+'"></td>'+
+      '<td class="r"><button class="iconbtn del" data-xdel="deliver" data-i="'+i+'" title="Remove">✕</button></td>'+
+    '</tr>';
+  }).join('');
+  t.innerHTML=head+'<tbody>'+(body||'<tr><td colspan="5" style="padding:14px;color:var(--muted-2);font-size:12.5px">Nothing listed. Three lines is usually right: the files, the design source, the words.</td></tr>')+'</tbody>';
+  $('#deliverCount').textContent=rows.length?rows.filter(function(x){return x.done;}).length+' of '+rows.length+' handed over':'';
+}
+function renderTransfer(r){
+  var rows=r.transfer.rows, t=$('#transferTable');
+  var head='<thead><tr><th>What</th><th>Kind</th><th>Now with</th><th class="ck">Moved</th><th class="c">Date</th><th></th></tr></thead>';
+  var body=rows.map(function(x,i){
+    var opts=CP.TRANSFER_KINDS.map(function(k){
+      return '<option value="'+k.k+'"'+(x.kind===k.k?' selected':'')+'>'+CP.esc(k.name)+'</option>';}).join('');
+    return '<tr>'+
+      '<td><input type="text" data-a="transfer" data-i="'+i+'" data-k="what" value="'+CP.esc(x.what)+'" placeholder="example.com, registered at Namecheap"></td>'+
+      '<td><select data-a="transfer" data-i="'+i+'" data-k="kind">'+opts+'</select></td>'+
+      '<td><input type="text" data-a="transfer" data-i="'+i+'" data-k="to" value="'+CP.esc(x.to)+'" placeholder="Their account or registrar"></td>'+
+      '<td class="ck"><input type="checkbox" data-a="transfer" data-i="'+i+'" data-k="moved"'+(x.moved?' checked':'')+' aria-label="Moved"></td>'+
+      '<td class="c"><input type="date" data-a="transfer" data-i="'+i+'" data-k="on" value="'+CP.esc(x.on)+'"></td>'+
+      '<td class="r"><button class="iconbtn del" data-xdel="transfer" data-i="'+i+'" title="Remove">✕</button></td>'+
+    '</tr>';
+  }).join('');
+  t.innerHTML=head+'<tbody>'+(body||'<tr><td colspan="6" style="padding:14px;color:var(--muted-2);font-size:12.5px">Nothing listed. A domain, a repository and one licence are the three that cause the argument.</td></tr>')+'</tbody>';
+  $('#transferCount').textContent=rows.length?(r.transfer.none?'“Nothing moves” is ticked.':rows.filter(function(x){return x.moved;}).length+' of '+rows.length+' moved'):'';
+}
+function renderStats(r){
+  var S=CP.statements(r);
+  $('#statList').innerHTML=S.map(function(s,i){
+    var on=r.stats.charAt(i)==='1';
+    return '<label class="chk"><input type="checkbox" data-stat="'+i+'"'+(on?' checked':'')+'>'+
+      '<span><span class="t">'+CP.esc(s.short)+'</span></span></label>';
+  }).join('');
+}
+function renderLog(r){
+  var t=$('#logTable');
+  if(!r.log.length){
+    t.innerHTML='<tbody><tr><td style="padding:16px;color:var(--muted-2);font-size:12.5px">No lines yet. One when access came off, one when the files went over, one when their data went — that is the record three years from now.</td></tr></tbody>';
+    return;
+  }
+  var head='<thead><tr><th style="width:150px">Date</th><th>What happened</th><th style="width:44px"></th></tr></thead>';
+  var rows=r.log.map(function(l,i){
+    return '<tr>'+
+      '<td><input type="date" data-a="log" data-i="'+i+'" data-k="date" value="'+CP.esc(l.date)+'"></td>'+
+      '<td><input type="text" data-a="log" data-i="'+i+'" data-k="what" value="'+CP.esc(l.what)+'" placeholder="Removed the GitHub collaborator, 14:20; Sam confirmed by email the same afternoon."></td>'+
+      '<td class="r"><button class="iconbtn del" data-ldel="'+i+'" title="Remove">✕</button></td>'+
+    '</tr>';
+  }).join('');
+  t.innerHTML=head+'<tbody>'+rows+'</tbody>';
+}
+function syncMethodFields(){
+  var m=$('#fMethod').value;
+  $('#wDataOn').style.display=(m==='deleted'||m==='returned')?'':'none';
+  $('#wDataUntil').style.display=(m==='retained')?'':'none';
+  $('#wDataWhere').style.display=(m==='returned')?'':'none';
+  $('#wDataWhy').style.display=(m==='retained')?'':'none';
+}
+function syncWarrantyFields(){
+  var on=$('#fWarOn').checked;
+  ['#fWarUntil','#fWarCovers','#fWarReply'].forEach(function(id){ $(id).disabled=!on; });
+}
+function syncNdaFields(){
+  var on=$('#fNdaOn').checked;
+  ['#fNdaAck','#fNdaUntil','#fNdaRelease','#fNdaWhat'].forEach(function(id){ $(id).disabled=!on; });
+}
+function warnInner(w){
+  if(!w.length) return '<h3>Ready to send</h3><p>Nothing is missing from this record. Read it once as the client before you copy the link.</p>';
+  return '<h3>'+w.length+' thing'+(w.length===1?'':'s')+' to look at</h3><ul>'+w.map(function(x){return '<li>'+CP.esc(x)+'</li>';}).join('')+'</ul>';
+}
+function updateSummary(){
+  var r=sel(); if(!r) return;
+  var st=CP.status(r), p=CP.progress(r), held=isHeld(r);
+  $('#sumTag').textContent=st.label;
+  $('#sumTag').className='stag '+st.tone;
+  $('#sumProg').textContent=p.done+' of '+p.total+' elements'+(held?' · held':'');
+  $('#sumNext').textContent=st.next||'';
+  $('#sumScope').textContent=CP.summaryLine(r);
+  var w=CP.warnings(r);
+  ['#warnBox','#warnBox2'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.className='warnbox'+(w.length?'':' ok');
+    el.innerHTML=warnInner(w);
+  });
+  var dl=CP.dataDeadline(r), bd=CP.backupDeadline(r), facts=[];
+  facts.push('ended: '+(r.ended?CP.fmtDate(r.ended):'not set'));
+  facts.push('their data by: '+(dl?CP.fmtDate(dl):'—'));
+  if(bd) facts.push('backups out by: '+CP.fmtDate(bd));
+  if(r.warranty.on) facts.push('support to: '+(r.warranty.until?CP.fmtDate(r.warranty.until):'not set'));
+  facts.push('issued: '+(r.issuedAt?CP.fmtDate(r.issuedAt):'not yet'));
+  facts.push('confirmed: '+(r.confirmed?CP.fmtDate(r.confirmed):'not yet'));
+  $('#dateFacts').innerHTML=facts.map(function(f){return '· '+CP.esc(f);}).join('<br>');
+  $('#clockLine').textContent=dl
+    ? 'Their data has to be gone by '+CP.fmtDate(dl)+' — '+Math.round(CP.clamp(r.retention,0,365))+' days after '+CP.fmtDate(r.ended)+'.'
+    : 'Set the day the project ended and the deadline appears here.';
+  var mm=CP.method(r.data.method), dataLine;
+  if(!mm) dataLine='Nothing recorded yet. The certificate prints this element as “not recorded”.';
+  else if(mm.k==='none') dataLine='None held: nothing was ever copied to your machine or your accounts.';
+  else if(mm.k==='retained') dataLine='Kept'+(r.data.until?' until '+CP.fmtDate(r.data.until):' with no date it goes')+'. The clock keeps running until then.';
+  else dataLine=mm.name+(r.data.on?' on '+CP.fmtDate(r.data.on):' with no date')+'.';
+  if(bd&&mm&&mm.k!=='none') dataLine+=' Backups we control fall out by '+CP.fmtDate(bd)+'.';
+  $('#dataFacts').textContent=dataLine;
+  $('#btnIssue').textContent=r.issuedAt?'Re-issue the certificate':'Issue the certificate';
+  $('#btnConfirm').textContent=r.confirmed?'Record a fresh confirmation':'Record their confirmation';
+  $('#railMini').innerHTML=CP.ELEMENTS.map(function(e){
+    var on=p.state[e.k];
+    return '<div>'+(on?'✓':'○')+' <b>'+CP.esc(e.name)+'</b></div>';
+  }).join('');
+}
+
+/* ---------------- share ---------------- */
+function tickObj(map,keys){var o={};keys.forEach(function(k){if(map&&map[k])o[k]=true;});return o;}
+function payloadFor(r){
+  var access={none:!!r.access.none,rows:[]}, deliver={rows:[]}, transfer={none:!!r.transfer.none,rows:[]};
+  if(!r.access.none){
+    access.rows=r.access.rows.filter(function(x){return x.system||x.account;}).map(function(x){
+      return {system:x.system,account:x.account,removed:!!x.removed,on:x.on};});
+  }
+  deliver.rows=r.deliver.rows.filter(function(x){return x.what;}).map(function(x){
+    return {what:x.what,where:x.where,done:!!x.done,on:x.on};});
+  if(!r.transfer.none){
+    transfer.rows=r.transfer.rows.filter(function(x){return x.what;}).map(function(x){
+      return {kind:x.kind,what:x.what,to:x.to,moved:!!x.moved,on:x.on};});
+  }
+  return {v:1,project:r.project,client:r.client,contact:r.contact,role:r.role,brief:r.brief,
+    by:r.by||state.settings.studio||'',reply:r.reply||state.settings.reply||'',
+    ended:r.ended,retention:r.retention,backupDays:r.backupDays,fix:r.fix,
+    access:access,deliver:deliver,transfer:transfer,
+    data:{what:r.data.what,method:r.data.method,on:r.data.on,until:r.data.until,where:r.data.where,why:r.data.why},
+    warranty:{on:!!r.warranty.on,until:r.warranty.until,covers:r.warranty.covers,reply:r.warranty.reply},
+    nda:{on:!!r.nda.on,until:r.nda.until,release:r.nda.release,ack:r.nda.ack,what:r.nda.what},
+    stats:r.stats,issuedAt:r.issuedAt,confirmed:r.confirmed,confirmedBy:r.confirmedBy,
+    note:state.ui.incNote?r.note:'',
+    log:state.ui.incLog?r.log.filter(function(l){return l.what;}).map(function(l){return [l.date,l.what];}):[],
+    bf:lim().branding?1:0,at:new Date().toISOString()};
+}
+var shareToken=0;
+function renderShareShell(){
+  var r=sel();
+  if(!r){
+    $('#shareBody').classList.add('hide');$('#shareEmpty').classList.remove('hide');$('#shareLock').innerHTML='';
+    $('#shareEmpty').innerHTML='<div class="empty" style="margin-top:26px"><h3>No close-out to send yet</h3>'+
+      '<p>A certificate is built from a close-out. Create one, then come back.</p><div class="row"><button class="btn primary" data-new="1">New close-out</button></div></div>';
+    return;
+  }
+  if(isHeld(r)){
+    $('#shareBody').classList.add('hide');$('#shareEmpty').classList.add('hide');
+    $('#shareLock').innerHTML='<div class="empty" style="margin-top:26px;border-style:solid;border-color:#EBDCAE;background:#FBF7EC">'+
+      '<h3>This close-out is held on the free plan</h3>'+
+      '<p>The free plan sends one certificate at a time, and “'+CP.esc(r.project||r.client||'this record')+'” is not the active one. '+
+      'Nothing is lost: making it active is one press, and the record that is active now simply moves to held.</p>'+
+      '<div class="row"><button class="btn primary" id="btnLockActive">Make this the active close-out</button>'+
+      '<button class="btn violet" data-buy="solo">Solo — every record active</button>'+
+      '<button class="btn" data-view="register">Back to the register</button></div></div>';
+    return;
+  }
+  $('#shareLock').innerHTML='';
+  $('#shareEmpty').classList.add('hide');$('#shareBody').classList.remove('hide');
+  $('#incLog').checked=!!state.ui.incLog;
+  $('#incNote').checked=state.ui.incNote!==false;
+  var L=lim();
+  $('#shareBanner').innerHTML=L.branding
+    ? '<div class="banner free"><span>The free plan adds a small “Made with CloseProof · free plan” line to the page and a watermark to the PDF.</span><button class="btn sm" data-buy="solo">See Solo</button></div>'
+    : '<div class="banner ok"><span>'+PLANS[ent().plan].label+': no footer line on the page, and the PDF prints clean.</span></div>';
+}
+function refreshShare(){
+  var r=sel(); if(!r) return;
+  if(isHeld(r)){
+    $('#shareLink').value='';$('#linkMeta').textContent='Held on the free plan — no link is built from this record.';
+    var fr0=$('#shareFrame'); if(fr0) fr0.src='about:blank';
+    return;
+  }
+  var token=++shareToken;
+  CP.encode(payloadFor(r)).then(function(code){
+    if(token!==shareToken) return;
+    var base;
+    try{base=new URL('share.html',location.href).href;}catch(e){base='share.html';}
+    var fr=$('#shareFrame'); if(fr){var want='#'+code; if(fr.dataset.want!==want){fr.dataset.want=want;fr.src='share.html?_='+token+want;}}
+    var url=base+'#'+code;
+    var inp=$('#shareLink'); if(inp) inp.value=url;
+    var meta=$('#linkMeta');
+    if(meta){
+      if(location.protocol==='file:'){
+        meta.textContent='This page is open from a file, so the link only works on this computer. Put the folder on a web host before you send a certificate.';
+      }else{
+        meta.textContent=url.length.toLocaleString('en-GB')+' characters · '+(code[0]==='z'?'compressed':'plain')+
+          (url.length>2400?' — long. Some chat apps cut long links; send the PDF instead.':' — fine for email, chat and a QR code.');
+      }
+    }
+  }).catch(function(){$('#linkMeta').textContent='Could not build the link in this browser.';});
+}
+
+/* ---------------- data ---------------- */
+function renderData(){
+  $('#fStudio').value=state.settings.studio||'';
+  $('#fStudioReply').value=state.settings.reply||'';
+  var size=0; try{size=(localStorage.getItem(STORE)||'').length;}catch(e){}
+  $('#storeNote').textContent='Clearing site data, or using a private window, removes your records. Export the JSON first if you are moving machines. '+(size/1024).toFixed(1)+' KB used.';
+  var L=lim(), n=state.archive.length;
+  $('#verCount').textContent=L.archive?n+' of '+L.archive+' saved':'Solo and above';
+  $('#archHint').textContent=L.archive?(n+' saved · '+L.archive+' allowed'):'Free keeps none';
+  $('#btnSaveVersion').disabled=!L.archive;
+  $('#archList').innerHTML=n?state.archive.map(function(a){
+    return '<div class="it"><span class="nm">'+CP.esc(a.projectName||'Untitled')+' — '+CP.esc(a.client||'')+'</span><span class="dt">'+CP.esc(CP.fmtDateTime(a.at))+'</span>'+
+      '<button class="btn sm" data-archrestore="'+a.id+'">Restore</button><button class="iconbtn del" data-archdel="'+a.id+'">✕</button></div>';
+  }).join(''):'<div class="tiny muted">Nothing saved yet. Save a version before a big change so you can put it back.</div>';
+}
+function renderPlan(){
+  var e=ent(),L=PLANS[e.plan];
+  $('#planSub').textContent=e.plan==='free'
+    ?(e.expired?'Your licence has expired; this browser is back on the free plan, with one active close-out.':'Free: one close-out active at a time, a watermarked PDF.')
+    :L.label+': unlimited close-outs, the CSV register, no footer on the page, clean PDF.';
+  var lic=state.license;
+  $('#licState').textContent=DEMO
+    ?('Demo licence ('+PLANS[DEMO].label+') — a testing switch in the address bar. It is not a purchase and it is not saved; close the tab and it is gone.')
+    :lic?('Licence '+lic.key+' · '+(lic.kind==='life'?'lifetime':'expires '+CP.fmtDate(lic.expiresAt))+' · '+(lic.verified==='server'?'checked with the seller':'checked in this browser'))
+    :'No licence in this browser.';
+  $('#licHint').textContent=LICENSE_VERIFY_URL
+    ?'A key is checked with the seller on this page (POST /api/license). Nothing else is sent, and a key the seller does not know is refused.'
+    :'Polar, Gumroad and Payhip each issue a key with the receipt. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
+  $('#priceNote').textContent=checkoutLive()
+    ?'Prices are in US dollars. Tax is added at checkout by the provider, which is the merchant of record. If a price changes later, anyone already paying keeps the price they signed up at.'
+    :'Prices are in US dollars. No checkout is connected in this build, so nothing on this page can charge a card; tax will be added at checkout by the payment provider once it is connected. If a price changes later, anyone already paying keeps the price they signed up at.';
+  renderCheckoutNotice();
+  var rows=[
+    ['Close-outs','1 active','Unlimited','Unlimited'],
+    ['All six elements and all six statements','Yes','Yes','Yes'],
+    ['The certificate the client opens','Yes, with a footer','Yes, no footer','Yes, no footer'],
+    ['A4 PDF','Watermarked','Clean','Clean'],
+    ['The register table','Yes','Yes','Yes'],
+    ['Register as CSV','—','Yes','Yes'],
+    ['Saved versions','—','10 per record','10 per record'],
+    ['JSON backup','Yes','Yes','Yes']
+  ];
+  $('#limTable').innerHTML='<thead><tr><th></th><th>Free</th><th>Solo</th><th>Lifetime</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</tbody>';
+}
+
+/* ---------------- dialogs + toast ---------------- */
+var tT=null;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('show');},2400);}
+function openDialog(title,body,actions){
+  $('#dlgTitle').textContent=title;$('#dlgBody').innerHTML=body;
+  var f=$('#dlgFoot');f.innerHTML='';
+  (actions||[{label:'Close',cls:'primary',fn:closeDialog}]).forEach(function(a){
+    var b=document.createElement('button');b.className='btn '+(a.cls||'');b.textContent=a.label;
+    b.addEventListener('click',a.fn);f.appendChild(b);
+  });
+  if(!$('#dlg').open) $('#dlg').showModal();
+}
+function closeDialog(){if($('#dlg').open)$('#dlg').close();}
+function copyText(text,msg){
+  var done=function(ok){toast(ok?(msg||'Copied'):'Copy was blocked — select the text instead.');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){legacy();});}
+  else legacy();
+  function legacy(){
+    try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(!!ok);}
+    catch(e){done(false);}
+  }
+}
+
+/* ---------------- sample register ----------------
+   Three records from one studio, dated from today so the clock always shows
+   something real: one closed, one whose data deadline is close, one overdue. */
+function sampleRecords(){
+  var t=CP.today();
+  function d(n){return CP.addDays(t,n);}
+  return [
+    normRecord({
+      client:'Northwind Coffee',contact:'Sam Okafor',role:'Head of Brand',
+      project:'Spring menu landing page',
+      brief:'One landing page: copy, layout and the built page',
+      by:state.settings.studio||'Rosa Lindqvist — design and build',
+      reply:state.settings.reply||'rosa@lindqvist.studio',
+      ended:d(-45),retention:'30',backupDays:'35',fix:'3',
+      access:{none:false,rows:[
+        {system:'GitHub',account:'rosa-lindqvist (collaborator)',removed:true,on:d(-44)},
+        {system:'Vercel',account:'team northwind (member)',removed:true,on:d(-44)},
+        {system:'Figma',account:'sam@northwind.co.uk (editor)',removed:true,on:d(-43)},
+        {system:'Google Analytics',account:'property admin',removed:true,on:d(-45)},
+        {system:'WordPress admin',account:'rosa (administrator)',removed:true,on:d(-44)}
+      ]},
+      deliver:{rows:[
+        {what:'The built page, imported into your CMS',where:'northwind.co.uk, theme files',done:true,on:d(-42)},
+        {what:'The Figma file, all frames and the type scale',where:'Figma, shared to Sam’s account',done:true,on:d(-43)},
+        {what:'The copy deck and the alt text',where:'Notion, page “Spring menu copy”',done:true,on:d(-43)}
+      ]},
+      transfer:{none:false,rows:[
+        {kind:'repo',what:'GitHub repository northwind/spring-menu',to:'GitHub account northwind-co',moved:true,on:d(-42)},
+        {kind:'hosting',what:'Vercel project',to:'Vercel team northwind',moved:true,on:d(-42)},
+        {kind:'licence',what:'Two bought fonts',to:'invoiced to you, licence in your name',moved:true,on:d(-41)}
+      ]},
+      data:{what:'Their menu copy, 38 product photos and a price sheet',method:'deleted',on:d(-40),until:'',where:'',why:''},
+      warranty:{on:true,until:d(-10),covers:'Layout fixes and browser bugs in what was delivered',reply:'3'},
+      nda:{on:true,until:'',release:'Sam Okafor, Head of Brand',ack:d(-44),what:'the price sheet and the launch date'},
+      stats:'111111',issuedAt:d(-40),confirmed:d(-39),confirmedBy:'Sam Okafor, Head of Brand',
+      note:'The two fonts are invoiced to you and the licence sits in your name, so nothing about them comes back to us.',
+      internal:'Sam signs off on brand. The price sheet is the part they will ask about in a year.',
+      log:[
+        {date:d(-45),what:'Last invoice paid; Sam asked for a written close-out before their audit.'},
+        {date:d(-44),what:'Removed the collaborator accounts and wrote each one down with the time.'},
+        {date:d(-42),what:'Handed the repository and the Vercel project to their team, and checked they could deploy.'},
+        {date:d(-40),what:'Deleted their data from the working copy and the studio drive, and sent the certificate link.'},
+        {date:d(-39),what:'Sam confirmed the certificate by email; the line is in the project folder.'}
+      ]
+    }),
+    normRecord({
+      client:'Halden & Co',contact:'Ingrid Halden',role:'Founder',
+      project:'Product page system',
+      brief:'Twelve product pages and the components behind them',
+      by:state.settings.studio||'Rosa Lindqvist — design and build',
+      reply:state.settings.reply||'rosa@lindqvist.studio',
+      ended:d(-22),retention:'30',backupDays:'35',fix:'3',
+      access:{none:false,rows:[
+        {system:'GitLab',account:'rosa (developer)',removed:true,on:d(-21)},
+        {system:'Shopify admin',account:'apps and theme access',removed:true,on:d(-21)},
+        {system:'Klaviyo',account:'account admin',removed:true,on:d(-20)}
+      ]},
+      deliver:{rows:[
+        {what:'Twelve pages and the component library',where:'Their Shopify theme, branch “system”',done:true,on:d(-19)},
+        {what:'The design source',where:'Figma, team Halden',done:true,on:d(-20)}
+      ]},
+      transfer:{none:true,rows:[]},
+      data:{what:'The product feed, 120 images and an ERP export',method:'retained',on:'',until:d(8),where:'',why:'Kept while the spring launch runs, then deleted'},
+      warranty:{on:true,until:d(45),covers:'Component bugs and layout fixes',reply:'5'},
+      nda:{on:true,until:'',release:'Ingrid Halden',ack:d(-24),what:'the launch date'},
+      stats:'111111',issuedAt:d(-10),confirmed:d(-9),confirmedBy:'Ingrid Halden',
+      note:'Their feed is still with us on purpose. The date it goes is on this page, and asking sooner is one email.',
+      internal:'Ingrid wants the feed gone the week after launch. Diarise it.',
+      log:[
+        {date:d(-22),what:'Project closed. Handover call, thirty minutes, both sides took notes.'},
+        {date:d(-21),what:'Removed GitLab and Shopify access the same afternoon.'},
+        {date:d(-10),what:'Sent the certificate with the data date set to the launch week.'}
+      ]
+    }),
+    normRecord({
+      client:'Meridian Bank',contact:'Ana Ferreira',role:'Procurement',
+      project:'Onboarding flow audit',
+      brief:'A flow audit and a rebuilt set of onboarding screens',
+      by:state.settings.studio||'Rosa Lindqvist — design and build',
+      reply:state.settings.reply||'rosa@lindqvist.studio',
+      ended:d(-40),retention:'30',backupDays:'90',fix:'3',
+      access:{none:false,rows:[
+        {system:'Azure DevOps',account:'external contributor',removed:true,on:d(-39)},
+        {system:'Figma',account:'meridian-org (editor)',removed:true,on:d(-38)},
+        {system:'Their staging environment',account:'vpn account',removed:false,on:''},
+        {system:'Confluence',account:'guest space',removed:false,on:''}
+      ]},
+      deliver:{rows:[
+        {what:'The audit and 14 screens',where:'Their Confluence space, attachments',done:true,on:d(-38)},
+        {what:'Session recordings',where:'Still on our drive, not yet moved',done:false,on:''}
+      ]},
+      transfer:{none:true,rows:[]},
+      data:{what:'Session recordings and two exports of customer records',method:'',on:'',until:'',where:'',why:''},
+      warranty:{on:true,until:d(15),covers:'Defects in the delivered screens',reply:'3'},
+      nda:{on:true,until:'',release:'Ana Ferreira',ack:d(-38),what:'everything from the audit'},
+      stats:'111111',issuedAt:'',confirmed:'',confirmedBy:'',
+      note:'',
+      internal:'Their security team asked for written proof the VPN account was closed. It was not. Fix this first.',
+      log:[
+        {date:d(-40),what:'Project ended at the audit presentation.'},
+        {date:d(-39),what:'Removed Azure DevOps access; the staging VPN account is still open.'}
+      ]
+    })
+  ];
+}
+
+/* ---------------- actions ---------------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target;
+
+  var b=t.closest('[data-view]');
+  if(b){setView(b.dataset.view);return;}
+
+  var filt=t.closest('[data-filt]');
+  if(filt){state.ui.filter=filt.dataset.filt;renderRegister();save();return;}
+
+  var dup=t.closest('[data-dupe]');
+  if(dup){ev.stopPropagation();duplicate(dup.dataset.dupe);return;}
+  var del=t.closest('[data-del]');
+  if(del){ev.stopPropagation();askDelete(del.dataset.del);return;}
+  var open=t.closest('[data-open]');
+  if(open){state.sel=open.dataset.open;setView('closeout');return;}
+
+  if(t.closest('[data-new]')){newRecord();return;}
+  if(t.closest('[data-sample]')){addSample(false);return;}
+  if(t.closest('#btnNew')){newRecord();return;}
+  if(t.closest('#btnSample')){addSample(true);return;}
+
+  if(t.closest('#btnMakeActive')){makeActive(sel()?sel().id:'');return;}
+  if(t.closest('#btnLockActive')){makeActive(sel()?sel().id:'','share');return;}
+
+  if(t.closest('#btnAddAccess')){var r1=sel();if(!r1)return;r1.access.rows.push(blankAccessRow());renderAccess(r1);updateSummary();touch();save();return;}
+  if(t.closest('#btnAddDeliver')){var r2=sel();if(!r2)return;r2.deliver.rows.push(blankDeliverRow());renderDeliver(r2);updateSummary();touch();save();return;}
+  if(t.closest('#btnAddTransfer')){var r3=sel();if(!r3)return;r3.transfer.rows.push(blankTransferRow());renderTransfer(r3);updateSummary();touch();save();return;}
+  var xd=t.closest('[data-xdel]');
+  if(xd){
+    var rr=sel(); if(!rr) return;
+    var g=xd.dataset.xdel, i=+xd.dataset.i;
+    if(g==='access') rr.access.rows.splice(i,1);
+    if(g==='deliver') rr.deliver.rows.splice(i,1);
+    if(g==='transfer') rr.transfer.rows.splice(i,1);
+    if(g==='access') renderAccess(rr); if(g==='deliver') renderDeliver(rr); if(g==='transfer') renderTransfer(rr);
+    updateSummary();touch();save();return;
+  }
+
+  if(t.closest('#btnAddLog')){var r4=sel();if(!r4)return;r4.log.push({date:CP.today(),what:''});renderLog(r4);touch();save();return;}
+  var ldel=t.closest('[data-ldel]');
+  if(ldel){var r5=sel();r5.log.splice(+ldel.dataset.ldel,1);renderLog(r5);touch();save();return;}
+
+  if(t.closest('#btnIssue')){issueCertificate();return;}
+  if(t.closest('#btnConfirm')){confirmRecord();return;}
+
+  if(t.closest('#btnCopyLink')){copyText($('#shareLink').value,'Link copied');return;}
+  if(t.closest('#btnOpen')){openCertificate(false);return;}
+  if(t.closest('#btnPrint')){openCertificate(true);return;}
+
+  if(t.closest('#btnSaveVersion')){saveVersion();return;}
+  var ar=t.closest('[data-archrestore]');
+  if(ar){askRestore(ar.dataset.archrestore);return;}
+  var ad=t.closest('[data-archdel]');
+  if(ad){state.archive=state.archive.filter(function(a){return a.id!==ad.dataset.archdel;});renderData();save();return;}
+
+  if(t.closest('#btnExportJson')){exportJson();return;}
+  if(t.closest('#btnImportJson')){$('#jsonFile').click();return;}
+  if(t.closest('#btnExportCsv')){exportCsv();return;}
+  if(t.closest('#btnReset')){askReset();return;}
+
+  if(t.closest('#btnLicense')){askLicence();return;}
+  if(t.closest('#btnCheckout')){openDialog('Where to buy',checkoutBody(),[{label:'Close',cls:'ghost',fn:closeDialog},{label:'Write to reserve',cls:'violet',fn:reserveByEmail}]);return;}
+  var buy=t.closest('[data-buy]');
+  if(buy){buyDialog(buy.dataset.buy);return;}
+});
+$('#dlg').addEventListener('click',function(e){if(e.target===$('#dlg'))closeDialog();});
+
+/* field edits */
+$('#view-closeout').addEventListener('input',function(ev){
+  var el=ev.target, r=sel(); if(!r||isHeld(r)) return;
+  var f=el.dataset.f;
+  if(f){
+    if(f==='accessnone'||f==='transfernone'||f==='waron'||f==='ndaon') return;
+    if(f==='retention'||f==='backupDays'||f==='fix'||f==='ended'){r[f]=el.value;updateSummary();touch();save();return;}
+    if(f==='dataon'){r.data.on=el.value;updateSummary();touch();save();return;}
+    if(f==='datauntil'){r.data.until=el.value;updateSummary();touch();save();return;}
+    if(f==='datawhat'){r.data.what=el.value;updateSummary();touch();save();return;}
+    if(f==='datawhere'){r.data.where=el.value;touch();save();return;}
+    if(f==='datawhy'){r.data.why=el.value;touch();save();return;}
+    if(f==='waruntil'){r.warranty.until=el.value;updateSummary();touch();save();return;}
+    if(f==='warreply'){r.warranty.reply=el.value;touch();save();return;}
+    if(f==='warcovers'){r.warranty.covers=el.value;touch();save();return;}
+    if(f==='ndaack'){r.nda.ack=el.value;updateSummary();touch();save();return;}
+    if(f==='ndauntil'){r.nda.until=el.value;updateSummary();touch();save();return;}
+    if(f==='ndarelease'){r.nda.release=el.value;touch();save();return;}
+    if(f==='ndawhat'){r.nda.what=el.value;touch();save();return;}
+    r[f]=el.value;
+    if(f==='project') $('#permName').textContent=el.value||'Untitled project';
+    if(f==='client'||f==='ended'||f==='retention') updateSummary();
+    updateSummary();touch();save();return;
+  }
+  if(el.dataset.a){
+    var i=+el.dataset.i, k=el.dataset.k, g=el.dataset.a;
+    var rows=(g==='log')?r.log:(g==='access')?r.access.rows:(g==='deliver')?r.deliver.rows:r.transfer.rows;
+    if(rows[i]&&k){rows[i][k]=el.value;updateSummary();touch();save();}
+  }
+});
+$('#view-closeout').addEventListener('change',function(ev){
+  var el=ev.target, r=sel(); if(!r||isHeld(r)) return;
+  if(el.dataset.a==='access'){r.access.rows[+el.dataset.i][el.dataset.k]=el.checked;
+    renderAccess(r);updateSummary();touch();save();return;}
+  if(el.dataset.a==='deliver'){r.deliver.rows[+el.dataset.i][el.dataset.k]=el.checked;
+    renderDeliver(r);updateSummary();touch();save();return;}
+  if(el.dataset.a==='transfer'){
+    var row=r.transfer.rows[+el.dataset.i];
+    if(el.dataset.k==='moved') row.moved=el.checked; else row.kind=el.value;
+    renderTransfer(r);updateSummary();touch();save();return;}
+  if(el.dataset.stat){var i=+el.dataset.stat,s=r.stats.split('');s[i]=el.checked?'1':'0';r.stats=s.join('');
+    renderStats(r);updateSummary();touch();save();return;}
+  var f=el.dataset.f;
+  if(f==='accessnone'){r.access.none=el.checked;renderAccess(r);updateSummary();touch();save();return;}
+  if(f==='transfernone'){r.transfer.none=el.checked;renderTransfer(r);updateSummary();touch();save();return;}
+  if(f==='waron'){r.warranty.on=el.checked;syncWarrantyFields();updateSummary();touch();save();return;}
+  if(f==='ndaon'){r.nda.on=el.checked;syncNdaFields();updateSummary();touch();save();return;}
+  if(f==='method'){r.data.method=el.value;syncMethodFields();updateSummary();touch();save();return;}
+});
+$('#recSwitch').addEventListener('change',function(){state.sel=this.value;render();});
+$('#regSearch').addEventListener('input',function(){state.ui.q=this.value;renderRegister();save();});
+$('#regFilter').addEventListener('change',function(){state.ui.filter=this.value;renderRegister();save();});
+$('#fStudio').addEventListener('input',function(){state.settings.studio=this.value;save();});
+$('#fStudioReply').addEventListener('input',function(){state.settings.reply=this.value;save();});
+$('#incLog').addEventListener('change',function(){state.ui.incLog=this.checked;save();refreshShare();});
+$('#incNote').addEventListener('change',function(){state.ui.incNote=this.checked;save();refreshShare();});
+$('#jsonFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var o=JSON.parse(rd.result);
+      if(!o||!Array.isArray(o.records)) throw new Error('not a backup');
+      openDialog('Replace what is in this browser?',
+        '<p>The file holds <b>'+o.records.length+' close-out'+(o.records.length===1?'':'s')+'</b>. Importing replaces everything in this browser.</p>'+
+        '<p class="hint">A backup can carry more records than the free plan runs at once. That is a backup, not a way round the plan: on the free plan one of them is active and the rest are held.</p>',
+        [{label:'Cancel',cls:'ghost',fn:closeDialog},
+         {label:'Replace',cls:'primary',fn:function(){
+            state.records=o.records.map(normRecord);
+            state.settings.studio=(o.settings&&o.settings.studio)||state.settings.studio;
+            state.settings.reply=(o.settings&&o.settings.reply)||state.settings.reply;
+            state.archive=Array.isArray(o.archive)?o.archive:[];
+            state.free={active:state.records[0]?state.records[0].id:''};
+            state.sel=state.records[0]?state.records[0].id:'';
+            closeDialog();render();toast('Backup restored');
+         }}]);
+    }catch(e){toast('That file is not a CloseProof backup.');}
+    $('#jsonFile').value='';
+  };
+  rd.readAsText(f);
+});
+
+/* ---------------- record actions ---------------- */
+function atCap(){return !paid()&&state.records.length>=1;}
+function paywallNow(){
+  openDialog('The free plan runs one close-out',
+    '<p>You already have your free close-out. A second project is where Solo starts.</p>'+
+    '<p><b>Solo — $7 a month</b> (or $5 with the code <b>EARLYBIRD</b> while the coupon runs): every close-out active, the register as CSV, 10 saved versions per record, no footer on the page and a clean A4 PDF.</p>'+
+    '<p><b>Lifetime — $12 once</b> is the same, paid once.</p><p>7 days to ask for the money back, no reason needed.</p>',
+    [{label:'Not now',cls:'ghost',fn:closeDialog},
+     {label:'See plans',cls:'violet',fn:function(){closeDialog();setView('plan');}}]);
+}
+function newRecord(){
+  if(atCap()){paywallNow();return;}
+  var r=blankRecord();
+  r.by=state.settings.studio||''; r.reply=state.settings.reply||'';
+  state.records.unshift(r);
+  if(!paid()) state.free.active=r.id;
+  state.sel=r.id; render(); setView('closeout');
+}
+function addSample(goThere){
+  if(state.records.length){
+    openDialog('The register is not empty',
+      '<p>The sample is three records from one studio. It only loads into an empty workbench, so it will not sit on top of yours.</p>'+
+      '<p class="hint">Export your JSON first if you want to look at the sample and come back.</p>',
+      [{label:'Close',cls:'ghost',fn:closeDialog}]);
+    return;
+  }
+  state.records=sampleRecords();
+  state.sel=state.records[0].id;
+  state.free.active=state.records[0].id;
+  render();
+  if(goThere) setView('register');
+  toast('Three close-outs, one studio, one quarter');
+}
+function duplicate(id){
+  if(atCap()){paywallNow();return;}
+  var src=findRecord(id); if(!src) return;
+  var c=normRecord(JSON.parse(JSON.stringify(src)));
+  c.id='r'+CP.uid(); c.project=(src.project||'Untitled project')+' (copy)';
+  c.issuedAt=''; c.confirmed=''; c.confirmedBy=''; c.log=[]; c.ended='';
+  c.access.rows=c.access.rows.map(function(x){return {system:x.system,account:x.account,removed:false,on:''};});
+  c.deliver.rows=c.deliver.rows.map(function(x){return {what:x.what,where:x.where,done:false,on:''};});
+  c.transfer.rows=c.transfer.rows.map(function(x){return {kind:x.kind,what:x.what,to:x.to,moved:false,on:''};});
+  c.data={what:src.data.what,method:'',on:'',until:'',where:'',why:''};
+  c.nda.ack='';
+  c.updated=new Date().toISOString();
+  state.records.unshift(c);state.sel=c.id;
+  if(!paid()) state.free.active=c.id;
+  render();toast('Duplicated as a new close-out');
+}
+function askDelete(id){
+  var r=findRecord(id); if(!r) return;
+  openDialog('Delete this close-out?',
+    '<p><b>'+CP.esc(r.project||'Untitled project')+'</b> for '+CP.esc(r.client||'no client')+' goes from this browser. A link you already sent keeps working: it is a snapshot and cannot be recalled.</p>',
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Delete',cls:'primary',fn:function(){
+        state.records=state.records.filter(function(x){return x.id!==id;});
+        if(state.sel===id) state.sel=state.records[0]?state.records[0].id:'';
+        if(state.free.active===id) state.free.active=state.records[0]?state.records[0].id:'';
+        closeDialog();render();toast('Close-out deleted');
+     }}]);
+}
+function issueCertificate(){
+  var r=sel(); if(!r) return;
+  if(isHeld(r)){makeActive(r.id);return;}
+  var w=CP.warnings(r), p=CP.progress(r);
+  if(!r.ended){
+    openDialog('Set the end date first',
+      '<p>A close-out is counted from the day the project ended. Without it the register cannot count the data deadline or the support date, and the certificate says so.</p>',
+      [{label:'Close',cls:'ghost',fn:closeDialog}]);
+    return;
+  }
+  openDialog(r.issuedAt?'Issue the certificate again':'Issue the certificate',
+    '<p>This stamps today as the issue date and adds a line to the history. It does not send anything: you copy the link and send it yourself.</p>'+
+    (p.done<p.total
+      ? '<p class="hint"><b>'+p.done+' of '+p.total+' elements are done.</b> The certificate prints the rest as open. That is honest, and fine when the client is waiting for the deadline rather than for the work.</p>'
+      : '<p class="hint">All six elements are done and the record has nothing open.</p>')+
+    (w.length?'<p class="hint" style="margin-top:8px">'+w.length+' warning'+(w.length===1?'':'s')+' still stand — they are listed beside the record.</p>':''),
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Issue today',cls:'primary',fn:function(){
+        r.issuedAt=CP.today();
+        r.log.push({date:CP.today(),what:'Certificate issued and sent to '+(r.contact||'the client')+'.'});
+        closeDialog();renderPermission();touch();save();
+        toast('Issued — copy the link from the Certificate tab');
+     }}]);
+}
+function confirmRecord(){
+  var r=sel(); if(!r) return;
+  if(isHeld(r)){makeActive(r.id);return;}
+  openDialog(r.confirmed?'Record a fresh confirmation':'Record their confirmation',
+    '<p>Put the day the client confirmed the certificate. Add their name as it came back, and a line to the history saying how — a reply, a call, a line pasted from the page.</p>'+
+    '<p class="hint">A confirmation with no date leaves the register saying “not confirmed”, which is the truth until it arrives.</p>',
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Confirmed today',cls:'primary',fn:function(){
+        r.confirmed=CP.today();
+        r.confirmedBy=(r.contact||'')+(r.role?', '+r.role:'');
+        r.log.push({date:CP.today(),what:'The client confirmed the certificate.'});
+        closeDialog();renderPermission();touch();save();toast('Confirmation recorded');
+     }}]);
+}
+
+/* ---------------- versions ---------------- */
+function saveVersion(){
+  var r=sel(); if(!r){toast('Open a close-out first.');return;}
+  var L=lim();
+  if(!L.archive){
+    openDialog('Saved versions are on Solo',
+      '<p>Solo keeps 10 saved copies per close-out, so a record can be put back the way it was before a client asked for a change.</p>',
+      [{label:'Close',cls:'ghost',fn:closeDialog},{label:'See plans',cls:'violet',fn:function(){closeDialog();setView('plan');}}]);
+    return;
+  }
+  var mine=state.archive.filter(function(a){return a.rid===r.id;});
+  state.archive.unshift({id:'v'+CP.uid(),at:new Date().toISOString(),rid:r.id,projectName:r.project,client:r.client,data:JSON.parse(JSON.stringify(r))});
+  if(mine.length>=L.archive){
+    var drop=state.archive.filter(function(a){return a.rid===r.id;}).slice(-1)[0];
+    state.archive=state.archive.filter(function(a){return a.id!==drop.id;});
+  }
+  renderData();save();toast('Version saved');
+}
+function askRestore(id){
+  var v=state.archive.filter(function(a){return a.id===id;})[0]; if(!v) return;
+  openDialog('Put this version back?',
+    '<p>'+CP.esc(v.projectName||'Untitled')+' as it was on '+CP.esc(CP.fmtDateTime(v.at))+'. The current version is replaced.</p>',
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Restore',cls:'primary',fn:function(){
+        var cur=findRecord(v.rid);
+        var restored=normRecord(JSON.parse(JSON.stringify(v.data)));
+        restored.id=v.rid;
+        if(cur){state.records=state.records.map(function(r){return r.id===v.rid?restored:r;});}
+        else state.records.unshift(restored);
+        state.sel=v.rid;closeDialog();render();toast('Version restored');
+     }}]);
+}
+
+/* ---------------- export ---------------- */
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function exportJson(){
+  var out={app:'closeproof',version:1,exportedAt:new Date().toISOString(),settings:state.settings,
+    records:state.records,archive:state.archive};
+  download('closeproof-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out,null,2),'application/json');
+  toast('Backup downloaded');
+}
+function csvCell(v){
+  var s=String(v==null?'':v);
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function exportCsv(){
+  var L=lim();
+  if(!L.csv){
+    openDialog('The register as CSV is on Solo',
+      '<p>One row per project: status, elements done, what happened to their data, the deadline the contract sets, the support end date and the confirmation. Useful at the end of a year, or when a client asks what you were told.</p>',
+      [{label:'Close',cls:'ghost',fn:closeDialog},{label:'See plans',cls:'violet',fn:function(){closeDialog();setView('plan');}}]);
+    return;
+  }
+  var head=['client','project','status','elements_done','access_revoked','access_total','files_handed_over',
+    'transfer','data_method','data_date','data_deadline','retention_days','backups_by','support_until',
+    'nda_confirmed','issued','confirmed','contact','contact_role'];
+  var rows=state.records.slice().sort(function(a,b){
+    var sa=CP.status(a), sb=CP.status(b);
+    var ra=sa.days==null?1e9:sa.days, rb=sb.days==null?1e9:sb.days;
+    return ra-rb||String(a.client||'').localeCompare(String(b.client||''));
+  }).map(function(r){
+    var st=CP.status(r), p=CP.progress(r), c=CP.counts(r);
+    return [r.client,r.project,st.label,p.done+' of '+p.total,(r.access.none?'none given':c.access+' of '+c.accessTotal),
+      c.accessTotal,(r.deliver.rows.filter(function(x){return x.done;}).length)+' of '+r.deliver.rows.length,
+      r.transfer.none?'nothing moves':CP.transferRows(r).filter(function(x){return x.moved;}).length+' of '+CP.transferRows(r).length,
+      CP.methodName(r.data.method),r.data.method==='retained'?r.data.until:r.data.on,
+      CP.dataDeadline(r),Math.round(CP.clamp(r.retention,0,365)),CP.backupDeadline(r),
+      r.warranty.on?r.warranty.until:'none',r.nda.on?(r.nda.ack||'not re-confirmed'):'none',
+      r.issuedAt,r.confirmed,r.contact||'',r.role||''].map(csvCell).join(',');
+  });
+  download('closeproof-register-'+new Date().toISOString().slice(0,10)+'.csv',[head.join(',')].concat(rows).join('\n'),'text/csv;charset=utf-8');
+  toast('Register downloaded');
+}
+function askReset(){
+  openDialog('Delete everything in this browser?',
+    '<p>Every close-out and saved version goes. Export the JSON first if you might want any of it back.</p>',
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Delete all',cls:'primary',fn:function(){
+        try{localStorage.removeItem(STORE);localStorage.removeItem('cp_ack');}catch(e){}
+        state=blankState();closeDialog();render();toast('Everything deleted');
+     }}]);
+}
+
+/* ---------------- licence + checkout ---------------- */
+var CHECKOUT={polar:{solo:'',life:''},gumroad:{solo:'',life:''},payhip:{solo:'',life:''}};
+
+/* Where a licence key is checked.
+   ''      -> static mode: the checksum below decides, in this browser.
+   a URL   -> server mode: POST {key} and wait for {valid:true,plan,expiresAt}.
+   Point it at the licence endpoint of the optional Worker in ../worker:
+     var LICENSE_VERIFY_URL='https://closeproof-licence.<subdomain>.workers.dev/api/license';
+   Nothing else in this build ever contacts a server, and with this left empty it
+   makes no request of its own at all. */
+var LICENSE_VERIFY_URL='';
+
+/* The key rule — CP-<TIER>-<BODY>-<SIG>. The same rule is written in
+   worker/src/index.ts (issuing) and qa/mint_test_key.py (the readable reference).
+   All three must agree or every key minted here is refused in the browser. */
+var LIC_ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';   /* Crockford base32: no I, L, O, U */
+var LIC_SALT='COREBRIDGE/CLOSEPROOF/v1';
+var LIC_TIERS={SOLO:'solo',LIFE:'life'};
+var KEYRE=/^CP-(SOLO|LIFE)-([0-9A-Z]{4})-([0-9A-Z]{4})$/;
+var CRCT=(function(){var t=new Array(256),c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++){c=(c&1)?((0xEDB88320^(c>>>1))>>>0):(c>>>1);}t[n]=c>>>0;}return t;})();
+function crc32(str){var s=unescape(encodeURIComponent(str)),c=0xFFFFFFFF;for(var i=0;i<s.length;i++){c=(CRCT[(c^s.charCodeAt(i))&0xFF]^(c>>>8))>>>0;}return (c^0xFFFFFFFF)>>>0;}
+function fnv1a(str){var s=unescape(encodeURIComponent(str)),h=0x811C9DC5;for(var i=0;i<s.length;i++){h=(h^s.charCodeAt(i))>>>0;h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function keySig(tier,body){var m=LIC_SALT+'|'+tier+'|'+body;var h=(crc32(m)^fnv1a(m))>>>0;return [15,10,5,0].map(function(sh){return LIC_ALPHABET[(h>>>sh)&31];}).join('');}
+function keyShape(key){return KEYRE.exec(key||'');}
+function keyChecksumOk(key){var m=keyShape(key);return !!m&&keySig(m[1],m[2])===m[3];}
+
+var LIC_FAIL='cp_lic_fail';
+function licFails(){try{return JSON.parse(localStorage.getItem(LIC_FAIL)||'{}')||{};}catch(e){return {};}}
+function licBlocked(){var f=licFails();return (f.n||0)>=5&&(Date.now()-(f.t||0))<60000;}
+function licFail(){var f=licFails();f.n=(f.n||0)+1;f.t=Date.now();try{localStorage.setItem(LIC_FAIL,JSON.stringify(f));}catch(e){}}
+function licClear(){try{localStorage.removeItem(LIC_FAIL);}catch(e){}}
+function activateLicence(key,kind,verified,serverExpiry){
+  var exp=kind==='life'?'':(serverExpiry||new Date(Date.now()+90*864e5).toISOString());
+  state.license={key:key,kind:kind,expiresAt:exp,verified:verified||'checksum',checkedAt:new Date().toISOString()};
+  licClear();closeDialog();render();
+  toast('Licence accepted: '+PLANS[ent().plan].label);
+}
+function askLicence(){
+  openDialog('Enter a licence key',
+    '<p>Paste the key from your receipt.</p><input id="licBox" type="text" placeholder="CP-SOLO-XXXX-XXXX" autocomplete="off" spellcheck="false">'+
+    '<p class="hint" style="margin-top:8px">Solo keys run for 90 days from the day they are entered and are renewed with each payment. Lifetime keys do not expire.</p>'+
+    '<p class="hint" id="licMsg" style="margin-top:6px">'+(LICENSE_VERIFY_URL
+      ?'The key is checked with the seller before anything turns on.'
+      :'This build has no server: the key is checked here against its own checksum. That keeps out a typo or a made-up string, not somebody who reads the source. Where the app is connected to the seller\'s licence server, the key is checked there instead.')+'</p>',
+    [{label:'Cancel',cls:'ghost',fn:closeDialog},
+     {label:'Turn it on',cls:'primary',fn:function(){
+        if(licBlocked()){toast('Too many wrong keys from this browser. Wait a minute, then try again.');return;}
+        var key=($('#licBox').value||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+        var m=keyShape(key);
+        if(!m){licFail();toast('That is not the shape of a key from a receipt.');return;}
+        if(!keyChecksumOk(key)){licFail();toast('That key does not check out. One wrong character is enough — copy it again from the receipt.');return;}
+        var kind=LIC_TIERS[m[1]];
+        if(!LICENSE_VERIFY_URL){activateLicence(key,kind,'checksum');return;}
+        var btn=this,msg=$('#licMsg');
+        if(btn) btn.disabled=true;
+        if(msg) msg.textContent='Checking with the seller…';
+        fetch(LICENSE_VERIFY_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:key})})
+          .then(function(res){return res.json().then(function(j){return {ok:res.ok,body:j||{}};},function(){return {ok:false,body:{}};});})
+          .then(function(res){
+            if(btn) btn.disabled=false;
+            var b=res.body||{};
+            if(res.ok&&b.valid){
+              var plan=String(b.plan||'').toLowerCase();
+              activateLicence(key,(plan==='solo'||plan==='life')?plan:kind,'server',b.expiresAt);
+            }else{
+              licFail();
+              if(msg) msg.textContent=b.message||'The seller has no record of that key. Nothing was turned on.';
+              toast('The licence server did not accept that key.');
+            }
+          })
+          .catch(function(){
+            if(btn) btn.disabled=false;
+            if(msg) msg.textContent='Could not reach the licence server, so nothing was turned on. Try again when you are online, or write to bridgeco31@gmail.com.';
+            toast('Licence server unreachable — nothing changed.');
+          });
+     }}]);
+}
+function checkoutLive(){
+  for(var p in CHECKOUT){
+    if(!Object.prototype.hasOwnProperty.call(CHECKOUT,p)) continue;
+    for(var k in CHECKOUT[p]){
+      if(Object.prototype.hasOwnProperty.call(CHECKOUT[p],k)&&CHECKOUT[p][k]) return true;
+    }
+  }
+  return false;
+}
+function renderCheckoutNotice(){
+  var el=$('#checkoutNotice'); if(!el) return;
+  el.innerHTML=checkoutLive()
+    ?'Checkout is open. <b>Polar</b> is the merchant of record: cards, tax receipts and refunds. <b>Gumroad</b> and <b>Payhip</b> sell the same plans, and a licence key arrives with the receipt.'
+    :'<b>Checkout is not connected yet.</b> Nothing on this page can charge a card, and the buttons below only explain the plans. Payment through Polar, Gumroad or Payhip opens after setup; until then write to <a href="mailto:bridgeco31@gmail.com?subject=CloseProof%20reservation">bridgeco31@gmail.com</a> with the plan you want and you will get a payment link and a licence key.';
+}
+function checkoutBody(){
+  return '<ul><li><b>Solo — $7 a month</b> ($5 with the code <b>EARLYBIRD</b> while the coupon runs): every close-out active, the CSV register, versions, no footer, clean PDF.</li>'+
+    '<li><b>Lifetime — $12 once</b>: the same, paid once.</li>'+
+    '<li>7 days to ask for the money back, no reason needed. '+(checkoutLive()
+      ?'Polar is the merchant of record; Gumroad and Payhip also sell it.'
+      :'No payment is connected in this build yet, so nothing here charges anything.')+'</li></ul>';
+}
+function reserveByEmail(){
+  location.href='mailto:bridgeco31@gmail.com?subject='+encodeURIComponent('CloseProof — reservation')+'&body='+encodeURIComponent('Plan: \nName: \n');
+}
+function buyDialog(kind){
+  var titles={solo:'Solo — $7 a month',life:'Lifetime — $12 once'};
+  var bodies={
+    solo:'<p><b>Every close-out active, the CSV register, a clean PDF and no footer on the page.</b> Cancel any time from the receipt; it runs to the end of the paid month.</p>',
+    life:'<p><b>The same as Solo, paid once.</b> Every close-out active, clean PDF, no footer, versions and CSV. No renewal.</p>'
+  };
+  openDialog(titles[kind],bodies[kind]+checkoutBody(),
+    [{label:'Close',cls:'ghost',fn:closeDialog},
+     {label:'Polar',cls:'violet',fn:function(){goCheckout('polar',kind);}},
+     {label:'Gumroad',cls:'primary',fn:function(){goCheckout('gumroad',kind);}},
+     {label:'Payhip',cls:'primary',fn:function(){goCheckout('payhip',kind);}}]);
+}
+function goCheckout(provider,kind){
+  var url=(CHECKOUT[provider]||{})[kind];
+  if(url){window.open(url,'_blank','noopener');return;}
+  openDialog('Checkout is not open yet',
+    '<p>The '+CP.esc(provider)+' checkout is not connected yet. Nothing is charged here.</p>'+
+    '<p>Write to <b>bridgeco31@gmail.com</b> with the plan you want and you will get a payment link and a licence key.</p>',
+    [{label:'Close',cls:'ghost',fn:closeDialog},{label:'Write to reserve',cls:'violet',fn:reserveByEmail}]);
+}
+function openCertificate(print){
+  var v=$('#shareLink').value; if(!v){toast('The link is still being built.');return;}
+  window.open(print?v.replace('share.html#','share.html?print=1#'):v,'_blank','noopener');
+}
+
+/* ---------------- boot ---------------- */
+function boot(){
+  var q=location.search;
+  if(/[?&]reset=1/.test(q)){try{localStorage.removeItem(STORE);}catch(e){} state=blankState();}
+  else load();
+  var dm=q.match(/[?&]demo_key=(solo|life)/);
+  if(dm) DEMO=dm[1];
+  if(/[?&]sample=1/.test(q)){ addSample(false); }
+  if(!paid()&&(!state.free.active||!findRecord(state.free.active))) state.free.active=state.records[0]?state.records[0].id:'';
+  var m=q.match(/[?&]view=([a-z]+)/);
+  if(m&&['register','closeout','share','data','plan'].indexOf(m[1])>-1) state.ui.view=m[1];
+  render();
+}
+boot();
+
+window.CPApp={
+  state:function(){return state;},
+  version:'1.0',
+  sample:sampleRecords,
+  free:{activeId:activeId,isHeld:isHeld,setActive:setActive,paid:paid},
+  licence:{
+    sig:keySig, valid:keyChecksumOk, shape:function(k){return !!keyShape(String(k||'').toUpperCase());},
+    setVerifyUrl:function(u){LICENSE_VERIFY_URL=String(u||'');render();},
+    verifyUrl:function(){return LICENSE_VERIFY_URL;}
+  },
+  checkout:{config:CHECKOUT,live:checkoutLive,render:renderCheckoutNotice}
+};
+})();
+</script>
+<datalist id="sysList"></datalist>
+<script>
+(function(){
+  var list=document.getElementById('sysList');
+  if(!list||!window.CP) return;
+  list.innerHTML=CP.SYSTEMS.map(function(s){return '<option value="'+CP.esc(s)+'"></option>';}).join('');
+})();
+</script>
+</body>
+</html>
