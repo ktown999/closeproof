@@ -1895,8 +1895,8 @@ function askReset(){
 }
 
 /* ---------------- licence + checkout ---------------- */
-var CHECKOUT={polar:{solo:'https://buy.polar.sh/polar_cl_wYfCxzikdwxxMomQ9FuR5Um62ZDAjKOnOf3Hy2Wk06s',life:'https://buy.polar.sh/polar_cl_RwWXMZgJBu1dPK0xIJmQGYIew6wjlBABedIh30bBzo7'},gumroad:{solo:'',life:''},payhip:{solo:'',life:''}};
-var PROVIDERS={polar:'Polar',gumroad:'Gumroad',payhip:'Payhip'};
+var CHECKOUT={polar:{solo:'https://buy.polar.sh/polar_cl_wYfCxzikdwxxMomQ9FuR5Um62ZDAjKOnOf3Hy2Wk06s',life:'https://buy.polar.sh/polar_cl_RwWXMZgJBu1dPK0xIJmQGYIew6wjlBABedIh30bBzo7'}};
+var PROVIDERS={polar:'Polar'};
 var CHECKOUT_SUCCESS='https://ktown999.github.io/closeproof/app.html?checkout_id={CHECKOUT_ID}';
 
 /* Where a licence key is checked.
@@ -1991,18 +1991,18 @@ function liveProviders(kind){
 }
 function merchantLine(){
   var names=[];
-  ['polar','gumroad','payhip'].forEach(function(p){
+  ['polar'].forEach(function(p){
     if(liveProviders('solo').indexOf(p)>-1||liveProviders('life').indexOf(p)>-1) names.push(PROVIDERS[p]);
   });
-  if(!names.length) return 'No payment is connected in this build yet, so nothing here charges anything.';
+  if(!names.length) return 'Card checkout could not be opened in this browser; write to bridgeco31@gmail.com and you will get a payment link.';
   if(names.length===1) return names[0]+' is the merchant of record, and the licence key arrives with the receipt.';
-  return names[0]+' is the merchant of record; '+names.slice(1).join(' and ')+' sell the same plans, and the licence key arrives with the receipt.';
+  return names[0]+' is the merchant of record, and the licence key arrives with the receipt.';
 }
 function renderCheckoutNotice(){
   var el=$('#checkoutNotice'); if(!el) return;
   el.innerHTML=checkoutLive()
     ?'Checkout is open. '+merchantLine()
-    :'<b>Checkout is not connected yet.</b> Nothing on this page can charge a card, and the buttons below only explain the plans. Payment through Polar, Gumroad or Payhip opens after setup; until then write to <a href="mailto:bridgeco31@gmail.com?subject=CloseProof%20reservation">bridgeco31@gmail.com</a> with the plan you want and you will get a payment link and a licence key.';
+    :'Card checkout could not be opened. Write to <a href="mailto:bridgeco31@gmail.com?subject=CloseProof%20order">bridgeco31@gmail.com</a> with the plan you want and you will get a payment link and a licence key.';
 }
 function checkoutBody(){
   return '<ul><li><b>Solo — $7 a month</b> ($5 with the code <b>EARLYBIRD</b> while the coupon runs): every close-out active, the CSV register, versions, no footer, clean PDF.</li>'+
@@ -2023,8 +2023,8 @@ function buyDialog(kind){
 function goCheckout(provider,kind){
   var url=(CHECKOUT[provider]||{})[kind];
   if(url){window.open(url,'_blank','noopener');return;}
-  openDialog('Checkout is not open yet',
-    '<p>The '+CP.esc(provider)+' checkout is not connected yet. Nothing is charged here.</p>'+
+  openDialog('Write to us for a payment link',
+    '<p>The card checkout could not be opened in this browser. Nothing is charged here.</p>'+
     '<p>Write to <b>bridgeco31@gmail.com</b> with the plan you want and you will get a payment link and a licence key.</p>',
     [{label:'Close',cls:'ghost',fn:closeDialog},{label:'Write to reserve',cls:'violet',fn:reserveByEmail}]);
 }
