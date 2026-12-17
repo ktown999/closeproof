@@ -641,7 +641,6 @@ footer.f .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var STORE='cp_state_v1';
-var DEMO=null;
 var PLANS={
   free:{records:1,csv:false,archive:0,branding:true,label:'Free'},
   solo:{records:999,csv:true,archive:10,branding:false,label:'Solo'},
@@ -733,7 +732,6 @@ function findRecord(id){return state.records.filter(function(r){return r.id===id
 
 /* ---------------- entitlement ---------------- */
 function ent(){
-  if(DEMO) return {plan:DEMO,demo:true};
   var l=state.license;
   if(!l) return {plan:'free'};
   if(l.kind==='life') return {plan:'life'};
@@ -767,9 +765,9 @@ function setActive(id){
 function setView(v){state.ui.view=v;render();window.scrollTo(0,0);}
 function render(){
   var e=ent(),L=PLANS[e.plan];
-  $('#planChip').textContent=L.label+(DEMO?' · demo':'')+(e.expired?' (expired)':'');
+  $('#planChip').textContent=L.label+(e.expired?' (expired)':'');
   $('#planChip').className='chip plan'+(e.plan==='free'?' free':'');
-  $('#planChip2').textContent=L.label+(DEMO?' · demo':'')+(e.expired?' (expired)':'');
+  $('#planChip2').textContent=L.label+(e.expired?' (expired)':'');
   $('#planChip2').className='chip plan'+(e.plan==='free'?' free':'');
   $('#countChip').textContent=paid()
     ?state.records.length+' records'
@@ -1174,9 +1172,7 @@ function renderPlan(){
     ?(e.expired?'Your licence has expired; this browser is back on the free plan, with one active close-out.':'Free: one close-out active at a time, a watermarked PDF.')
     :L.label+': unlimited close-outs, the CSV register, no footer on the page, clean PDF.';
   var lic=state.license;
-  $('#licState').textContent=DEMO
-    ?('Demo licence ('+PLANS[DEMO].label+') — a testing switch in the address bar. It is not a purchase and it is not saved; close the tab and it is gone.')
-    :lic?('Licence '+lic.key+' · '+(lic.kind==='life'?'lifetime':'expires '+CP.fmtDate(lic.expiresAt))+' · '+(lic.verified==='server'?'checked with the seller':'checked in this browser'))
+  $('#licState').textContent=lic?('Licence '+lic.key+' · '+(lic.kind==='life'?'lifetime':'expires '+CP.fmtDate(lic.expiresAt))+' · '+(lic.verified==='server'?'checked with the seller':'checked in this browser'))
     :'No licence in this browser.';
   $('#licHint').textContent=LICENSE_VERIFY_URL
     ?'A key is checked with the seller on this page (POST /api/license). Nothing else is sent, and a key the seller does not know is refused.'
@@ -1797,8 +1793,6 @@ function boot(){
   var q=location.search;
   if(/[?&]reset=1/.test(q)){try{localStorage.removeItem(STORE);}catch(e){} state=blankState();}
   else load();
-  var dm=q.match(/[?&]demo_key=(solo|life)/);
-  if(dm) DEMO=dm[1];
   if(/[?&]sample=1/.test(q)){ addSample(false); }
   if(!paid()&&(!state.free.active||!findRecord(state.free.active))) state.free.active=state.records[0]?state.records[0].id:'';
   var m=q.match(/[?&]view=([a-z]+)/);
