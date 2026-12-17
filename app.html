@@ -1176,7 +1176,7 @@ function renderPlan(){
     :'No licence in this browser.';
   $('#licHint').textContent=LICENSE_VERIFY_URL
     ?'A key is checked with the seller on this page (POST /api/license). Nothing else is sent, and a key the seller does not know is refused.'
-    :'Polar, Gumroad and Payhip each issue a key with the receipt. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
+    :'Polar issues the key with the receipt. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
   $('#priceNote').textContent=checkoutLive()
     ?'Prices are in US dollars. Tax is added at checkout by the provider, which is the merchant of record. If a price changes later, anyone already paying keeps the price they signed up at.'
     :'Prices are in US dollars. No checkout is connected in this build, so nothing on this page can charge a card; tax will be added at checkout by the payment provider once it is connected. If a price changes later, anyone already paying keeps the price they signed up at.';
