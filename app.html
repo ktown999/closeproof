@@ -246,6 +246,8 @@ dialog::backdrop{background:rgba(18,22,31,.42)}
 
 footer.f{border-top:1px solid var(--line);padding:20px 0 30px;font-size:11px;color:var(--muted-2)}
 footer.f .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer.f .more{flex-basis:100%}
+footer.f .more a{color:var(--muted)}
 
 @media (max-width:1080px){
   .sharegrid,.datagrid,.perm{grid-template-columns:minmax(0,1fr)}
@@ -857,6 +859,7 @@ footer.f .in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <div class="wrap in">
     <span>Operated by COREBRIDGE · <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> · email only, no phone support</span>
     <span>Your records stay in this browser unless you export them or send a link.</span>
+    <span class="more">More COREBRIDGE tools: <a href="https://ktown999.github.io/retainerlens/">RetainerLens</a> · <a href="https://ktown999.github.io/roundproof/">RoundProof</a> · <a href="https://ktown999.github.io/aireceipt/">AI Receipt</a> · <a href="https://ktown999.github.io/showclear/">ShowClear</a> · <a href="https://ktown999.github.io/brandkithub/">BrandKit Hub</a> · <a href="https://ktown999.github.io/tendergate/">TenderGate</a> · <a href="https://ktown999.github.io/shipnote/">ShipNote</a> · <a href="https://ktown999.github.io/licensecard/">LicenseCard</a></span>
   </div>
 </footer>
 
@@ -1715,7 +1718,8 @@ function paywallNow(){
     '<p><b>Solo — $7 a month</b> (or $5 with the code <b>EARLYBIRD</b> while the coupon runs): every close-out active, the register as CSV, 10 saved versions per record, no footer on the page and a clean A4 PDF.</p>'+
     '<p><b>Lifetime — $12 once</b> is the same, paid once.</p><p>7 days to ask for the money back, no reason needed.</p>',
     [{label:'Not now',cls:'ghost',fn:closeDialog},
-     {label:'See plans',cls:'violet',fn:function(){closeDialog();setView('plan');}}]);
+     {label:'Get Solo — $7/month',cls:'violet',fn:function(){closeDialog();goCheckout('polar','solo');}},
+     {label:'See plans',cls:'ghost',fn:function(){closeDialog();setView('plan');}}]);
 }
 function newRecord(){
   if(atCap()){paywallNow();return;}
